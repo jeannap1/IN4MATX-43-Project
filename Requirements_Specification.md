@@ -173,3 +173,27 @@ Because the app is meant to enable communication and contact with other users, t
       * User describe the behaviro they feel unappropriate, and then sumbit.
       * Since there's no internet, submittion fails and user receives an error message.
       * Report cancels.
+* **Users can create and join scheduled community events based on shared interests.**
+  * Pros:
+    * Creates stronger community engagement by supporting group-based interaction rather than only individual matching.
+    * Helps users discover active communities/events in their area.
+    * Makes it easier for shy users to meet others in lower-pressure group settings.
+  * Cons:
+    * Requires moderation to prevent fake, inappropriate, or unsafe events.
+    * Could increase backend complexity due to RSVP systems, event management, and notifications.
+    * Low attendance or abandoned events may reduce trust in the feature.
+  * Use Cases:
+    * Basic Flow:
+      * User clicks the “Create Event” button.
+      * User enters event details (title, description, location, time, associated interest tags).
+      * User submits the event.
+      * App publishes the event to nearby relevant users.
+      * Other users view the event and RSVP.
+    * Alternate Flow:
+      * User creates a private/invite-only event.
+      * App restricts visibility to selected friends/groups/interests only.
+      * Only invited/eligible users may RSVP.
+    * Exception Flow:
+      * User submits an event missing required information (e.g., no time/location).
+      * App rejects submission.
+      * App prompts user to complete missing fields.
