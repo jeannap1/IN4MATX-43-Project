@@ -131,4 +131,25 @@ Because the app is meant to enable communication and contact with other users, t
     * Exceptional flow:
       * GPS, location or wifi signas are weak, which does not allow the user to make any changes at the moment
       * The app uses the last status until the user has access to stronger signals.
-
+* **Users will be able to report inappropriate or unsafe behavior, and if a user has been reported too many time recently, software modifiers will verify that. If true, there will be an alert shown on their file which the user himself and other users can all see.**
+  * Pros:
+    * By reporting inappropriate behavior, user satefy can be further secured. In this way people are contibuting to a safer community
+    * If a user tries to connect to someone, but sees the alert of too many appropriate actions. He then may not want to connect anymore, thus preventing potential harmness.
+  * Cons:
+    * Users can group up and malicious report someone together. In this case, even if someone behave normally, he may be influenced despite all his actions are safe and good.
+    * This will significantly add to the work load of software modifiers if people just report whatever they want.
+  * Use Cases:
+    * Basic Flow:
+      * User click the report button.
+      * User describes the behavior they feel unappropriate, and then sumbit.
+      * If someone get reported many times, software modifiers receive that information and review the reports.
+      * If reports make sense, an alert will show on the user's profile being reported. If not, nothing happens.
+    * Alternate Flow:
+      * User click the report button.
+      * During describing, the user feels that that behavior is actually acceptable and changes mind.
+      * User cancels reporting and nothing happens.
+    * Exception Flow:
+      * User click the report button with no internet connection.
+      * User describe the behaviro they feel unappropriate, and then sumbit.
+      * Since there's no internet, submittion fails and user receives an error message.
+      * Report cancels.
