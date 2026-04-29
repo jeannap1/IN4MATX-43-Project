@@ -2,7 +2,7 @@
 
 team members: (along with student id)
 
-Jiaqi Jing (29472947)
+Jiaqi Jing (jjing5 / 29472947)
 
 Karl Klaffenbach (kklaffen / 52619040)
 
