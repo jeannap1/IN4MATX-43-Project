@@ -61,6 +61,22 @@ Because the app is meant to enable communication and contact with other users, t
   * Cons:
     * The map will look more confusing, since it will have to identify what specific hobbies are shared between the users, either through popups or random color-coding.
     * Allowing users to select as many interests as they want could lead to them choosing interests they are only barely interested in, which lowers the quality of meetups that happen through those interests. With only one option, users are essentially forced to choose what they like the most, leading to better interactions.
+  * Use Cases:
+    * Basic Flow:
+      * User navigates to Profile page
+      * User inputs several keywords / hashtags into the "Interests" field
+      * User navigates back to main screen, sees other users with those same interests
+    * Alternate Flow:
+      * User navigates to Profile page
+      * User only has one interest set
+      * User sees only other users with that interest, resulting in very few matches near to them
+      * User updates their interests with more keywords
+      * User navigates back to main screen, sees more users aligning with their interests
+    * Exception Flow:
+      * User navigates to Profile page
+      * User only has one interest set
+      * User attempts to remove that interest
+      * App displays error message, stating that all users must have at least one interest stated in order to see other users
 * **Users will be able to add bios to their profile, describing themselves and their interests.**
   * Pros:
     * This allows users to provide more depth into their interests, which is important for broader hobbies like "music" or "hiking."
