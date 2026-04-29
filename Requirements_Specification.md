@@ -35,6 +35,25 @@ Because the app is meant to enable communication and contact with other users, t
   * Cons:
     * Users may find it intimidating to have so much customizability, as they wouldn't know what an ideal minimum/maximum range would be to meet the most amount of people who most align with their interests.
     * Users may miss out on potential new friends due to them being just outside their specified distance ranges. For example, if a user specifies that they have a range of 5-20 miles in which to find friends, they might miss out on potential perfect candidates 4 or 21 miles away, even though they would likely be willing to travel those distances as well.
+  * Use Cases:
+    * Basic Flow:
+      * User opens the Settings menu
+      * User navigates to the "Maximum User Distance (miles)" field and enters 20
+      * User navigates to the "Minimum User Distance (miles)" field and enters 3
+      * User exits the Settings menu
+      * User now sees other users only within 3-20 miles of their location
+    * Alternate Flow:
+      * User navigates to map, where they can see other users with similar interests
+      * User sees a few users 25 miles away from their location that share their interests
+      * User navigates to the Settings page and sets the maximum user distance field to 20 miles
+      * User navigates to map, notices that the users they saw before 25 miles away are no longer displayed
+      * User scrolls closer to their location on the map, sees users at maximum of 20 miles away
+    * Exception Flow:
+      * User opens the Settings menu
+      * User navigates to the Maximum User Distance field and enters 10
+      * User navigates to the Minimum User Distance field and enters 20
+      * User attempts to exit the Settings menu, upon attempting to save preferences the app displays an error
+      * App asks user to please ensure that the Minimum distance is strictly less than the Maximum distance.
 * **Users will be able to subscribe to multiple different interests or hashtags.**
   * Pros:
     * Users can learn multiple different hobbies instead of being stuck to just one.
