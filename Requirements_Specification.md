@@ -1,24 +1,32 @@
-# Software Name: xxx
+# Software Name: GoingOutside
 
 team members: (along with student id)
 
 Jiaqi Jing (29472947)
 
-Karl Klaffenbach (52619040)
+Karl Klaffenbach (kklaffen / 52619040)
 
 [please put your names here]
 
 # Executive Summary
 
-**Title:**
-
-**Executive Summary:**
-
-The app shall run on both iOS and Android devices, and on desktop. The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. Because people usually find it difficult to find someone to hang out with the same interests, this app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements.
+The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. Because people usually find it difficult to find someone to hang out with the same interests, this app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements.
 
 Users will be able to filter and find others in their community who share common interests. If they wish, users may also message others with the correct permissions in order to coordinate meetup spots and discuss topics of shared interest. Users will also be able to “friend” other users, saving them to their contacts. Users will be able to enable easy-to-use privacy features that allow for limited messaging and the ability to turn off location-related data sharing to other users.
 
-**Application Context / Environmental Constraints:**
+# Application Context / Environmental Constraints:
 
-**Functional Requirements:**
+The app will run primarily on users' smartphones (both iOS and Android devices), but also be available as both a website and executable application on desktop.
 
+For location services, the app will depend on the device having built-in location-sharing tools, which are already present on most modern hardware, though the user will have to grant the application permission to access these features. As privacy features will play a large part in location-sharing, the user will have the option to not share their location to other users through refusing the app's permissions requests. Of course, this means that if users want to be able to share their location to others through the app, their hardware will need to support location sharing.
+
+Because the app is meant to enable communication and contact with other users, the app will need to connect to one of several main servers across the world. The app will need to send and receive data to and from that server, in order to access data sent by other users. Devices of users that are near one another will need to 
+
+# Functional Requirements:
+
+* Users will be able to specify a range around which they will be notified of other users who match their interests. [Add more]
+* Users will be able to subscribe to multiple different interests or hashtags.
+* Users will be able to add bios to their profile, describing themselves and their interests.
+* Users will be able to enable filters to search for other users with specified interests or qualities in their area.
+* As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.
+* Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.
