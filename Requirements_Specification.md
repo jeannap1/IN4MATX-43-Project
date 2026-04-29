@@ -120,3 +120,15 @@ Because the app is meant to enable communication and contact with other users, t
   * Cons:
     * If this feature becomes very popular, it may be difficult for users to find others as many people will have their location turned off. This has the potential to stagnate the app's growth through making it difficult for users to find each other very easily.
     * Because users can customize when and where their location is shared, there is a possibility for confusion, as a user may expect that their location is turned off when it is actually on, or vice versa. This added complexity of location being shared/not shared may cause users to feel uncertainty with when/where their location is being shared to.
+  * Use cases:
+    * Baisc flow:
+      * Users enter their settings > privacy > location controls
+      * There is an option to turn off location entirely or to a specific group (or individual)
+      * The app will alert the user that location is hidden by alerting them
+    * Alternative flow:
+      * The user turns off location availability but only for a scheduled amount of time
+      * For example, the user might set a scheudle for location to be off during the night but automatically turns on in the day.
+    * Exceptional flow:
+      * GPS, location or wifi signas are weak, which does not allow the user to make any changes at the moment
+      * The app uses the last status until the user has access to stronger signals.
+
