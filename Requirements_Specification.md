@@ -50,5 +50,25 @@ Because the app is meant to enable communication and contact with other users, t
     * This allows users to easily lie about themselves or exaggerate their hobbies, eventually rendering this feature useless.
     * idk ill figure this out later
 * **Users will be able to enable filters to search for other users with specified interests or qualities in their area.**
+  * Pros:
+    * Filters make it easier for users to find people who closely match what they are looking for.
+    * Filters can reduce wasted time by hiding users who do not share relevant interests or qualities.
+  * Cons:
+    * Too many filters may make the app feel complicated or overwhelming.
+    * Strict filters may prevent users from meeting people they would still enjoy connecting with.
+  * Use cases:
+    * Basic Flow:
+      * User opens the search/filter page.
+      * User selects interests, qualities, and distance preferences.
+      * App shows nearby users who match those filters.
+      * User views a profile and chooses whether to message or friend them.
+    * Alternate Flow:
+      * User applies very specific filters.
+      * App finds only a few matches.
+      * App suggests broadening the filters.
+    * Exception Flow:
+      * User tries to search without internet or location access.
+      * App displays an error message.
+      * App asks the user to reconnect or enable location permissions.
 * As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.
 * Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.
