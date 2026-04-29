@@ -213,3 +213,6 @@ Because the app is meant to enable communication and contact with other users, t
       * User submits an event missing required information (e.g., no time/location).
       * App rejects submission.
       * App prompts user to complete missing fields.
+
+**Rough Profile Sketch:**
+<img width="406" height="599" alt="image" src="https://github.com/user-attachments/assets/89a04cac-2de5-4eb3-b3bf-7f5181a2f9e9" />
