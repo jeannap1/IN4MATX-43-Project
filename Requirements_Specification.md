@@ -112,6 +112,26 @@ Because the app is meant to enable communication and contact with other users, t
   * Cons:
     * In the case the user is in a group chat and a blocked person is on there, it can result in applicaiton issues.
     * If the user has too many blocked individuals, it can lear to overlfow and hinder the applications functionality
+  * Use Cases:
+    * Basic Flow:
+      * User receives a harmful message from another user
+      * User taps on user's profile
+      * User selects "Block" option
+      * App hides previous conversation
+      * User can no longer see other user, other user can no longer see main user
+    * Alternate Flow:
+      * Main user receives harmful message from User #2
+      * Main user attempts to block User #2, accidentally blocks User #3
+      * Main user can no longer see conversation with User #3
+      * Main user realizes their mistake and navigates to "Blocked Users" page
+      * Main user unblocks User #3
+      * Main user & User #3's conversation appears again
+      * Main user actually blocks User #2
+      * Main user can no longer see conversation with User #2
+    * Exception Flow:
+      * User #2 blocks Main User
+      * Main User attempts to block User #2
+      * Option for blocking User #2 is not displayed, as they are already blocked from Main User
 * **Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.**
   * Pros:
     * Users can have increased privacy if they so desire, aligning with the app's emphasis on privacy controls.
