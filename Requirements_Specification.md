@@ -71,4 +71,11 @@ Because the app is meant to enable communication and contact with other users, t
       * App displays an error message.
       * App asks the user to reconnect or enable location permissions.
 * As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.
-* Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.
+* **Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.**
+ * Pros:
+     * Users can have increased privacy if they so desire, aligning with the app's emphasis on privacy controls.
+     * Users can stay safe as bad actors will be prevented from fully seeing every other users' location. If a user feels unsafe or uncomfortable, this feature allows them more control over what they can share and what others can see in relation to them.
+     * This feature allows for increased customizable such that a user can tailor their experience on the app more easily.
+   * Cons:
+     * If this feature becomes very popular, it may be difficult for users to find others as many people will have their location turned off. This has the potential to stagnate the app's growth through making it difficult for users to find each other very easily.
+     * Because users can customize when and where their location is shared, there is a possibility for confusion, as a user may expect that their location is turned off when it is actually on, or vice versa. This added complexity of location being shared/not shared may cause users to feel uncertainty with when/where their location is being shared to.
