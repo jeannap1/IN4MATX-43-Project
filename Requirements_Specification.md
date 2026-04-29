@@ -71,6 +71,12 @@ Because the app is meant to enable communication and contact with other users, t
       * App displays an error message.
       * App asks the user to reconnect or enable location permissions.
 * **As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.**
+  * Pros:
+    * This encourages safety by allowing users to block online harassment or spam. This also aligns with privacy practices.
+    * This feature is important for vulerable users and users that are under the age of 18.
+  * Cons:
+    * In the case the user is in a group chat and a blocked person is on there, it can result in applicaiton issues.
+    * If the user has too many blocked individuals, it can lear to overlfow and hinder the applications functionality
 * **Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.**
   * Pros:
     * Users can have increased privacy if they so desire, aligning with the app's emphasis on privacy controls.
