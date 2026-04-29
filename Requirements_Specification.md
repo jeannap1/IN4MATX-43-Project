@@ -24,14 +24,20 @@ Because the app is meant to enable communication and contact with other users, t
 
 # Functional Requirements:
 
-* Users will be able to specify a range around which they will be notified of other users who match their interests. For example, if a user sets a distance of 5 miles, they will be notified about peolpe who are within the 5 mile radius. Users can also optionally specify a minimum distance, within which they won't be notified of any users inside that area.
+* **Users will be able to specify a range around which they will be notified of other users who match their interests. For example, if a user sets a distance of 5 miles, they will be notified about peolpe who are within the 5 mile radius. Users can also optionally specify a minimum distance, within which they won't be notified of any users inside that area.**
   * Pros:
     * Users being able to specify a maximum distance allows for enhanced convenience, as they won't be notified of anyone who lives too far away and would be cumbersome to meet up with.
     * Users being able to specify a minimum distance allows users to make an effort to go outside of their comfort zone and meet new people outside of their community.
   * Cons:
     * Users may find it intimidating to have so much customizability, as they wouldn't know what an ideal minimum/maximum range would be to meet the most amount of people who most align with their interests.
     * Users may miss out on potential new friends due to them being just outside their specified distance ranges. For example, if a user specifies that they have a range of 5-20 miles in which to find friends, they might miss out on potential perfect candidates 4 or 21 miles away, even though they would likely be willing to travel those distances as well.
-* Users will be able to subscribe to multiple different interests or hashtags.
+* **Users will be able to subscribe to multiple different interests or hashtags.**
+  * Pros:
+    * Users can learn multiple different hobbies instead of being stuck to just one.
+    * Users can meet more people since they share a wider variety of interests, and can also identify other users who they share multuple interests with,
+  * Cons:
+    * The map will look more confusing, since it will have to identify what specific hobbies are shared between the users, either through popups or random color-coding.
+    * Allowing users to select as many interests as they want could lead to them choosing interests they are only barely interested in, which lowers the quality of meetups that happen through those interests. With only one option, users are essentially forced to choose what they like the most, leading to better interactions.
 * Users will be able to add bios to their profile, describing themselves and their interests.
 * Users will be able to enable filters to search for other users with specified interests or qualities in their area.
 * As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.
