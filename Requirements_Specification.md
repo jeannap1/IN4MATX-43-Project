@@ -6,11 +6,13 @@ Jiaqi Jing (29472947)
 
 Karl Klaffenbach (kklaffen / 52619040)
 
-Jeanna Park (jeannap1 / 24173147
+Jeanna Park (jeannap1 / 24173147)
+
+[Please Add your names and ids]
 
 # Executive Summary
 
-GoingOut is a social application that serves as a Find My for discoviering people nearby with shared interests, hobbies, and passions. The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. In a world that consists of many thigns, sometimes people often just want a way to filter and connect with others who share specific interests. That being said, this app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements. Additionally, the application provides pre-made subgroups of common interests that allow users to join this big community, reducing the amount of filtering and searching. Here is the run down:
+GoingOutside is a social application that serves as a Find My for discoviering people nearby with shared interests, hobbies, and passions. The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. In a world that consists of many thigns, sometimes people often just want a way to filter and connect with others who share specific interests. That being said, this app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements. Additionally, the application provides pre-made subgroups of common interests that allow users to join this big community, reducing the amount of filtering and searching. Here is the run down:
 
 Once a user logs into the application, they will be able to filter and find others in their community who share common interests. If they wish, users may also message others with the correct permissions in order to coordinate meetup spots and discuss topics of shared interest. Users will also be able to “friend” other users, saving them to their contacts. Users will be able to enable easy-to-use privacy features that allow for limited messaging and the ability to turn off location-related data sharing to other users.
 
