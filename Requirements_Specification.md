@@ -83,7 +83,23 @@ Because the app is meant to enable communication and contact with other users, t
     * Users can better communicate their goals with meeting up, like how much they enjoy a specific hobby, and at what level they can do it.
   * Cons:
     * This allows users to easily lie about themselves or exaggerate their hobbies, eventually rendering this feature useless.
-    * idk ill figure this out later
+    * Users may find it intimidating to add a bio, leading to empty or nondescriptive bios
+  * Use Cases:
+    * Basic Flow:
+      * User navigates to their Profile
+      * User navigates to "Bio" section
+      * User enters descriptive info about themselves
+      * User saves changes, allowing others to see their bio
+    * Alternate Flow:
+      * User has non-descriptive bio section
+      * User notices that they aren't receiving many friend requests
+      * User updates their profile to better reflect their interests
+      * User receives friend requests from more users that more closely match their interests
+    * Exception Flow:
+      * User has non-descriptive bio section
+      * User navigates to Profile section, adds more to their bio
+      * User adds too much to their Bio and attempts to save changes by exiting
+      * App sends error message, stating that Bio is too long; Bio should be concise
 * **Users will be able to enable filters to search for other users with specified interests or qualities in their area.**
   * Pros:
     * Filters make it easier for users to find people who closely match what they are looking for.
