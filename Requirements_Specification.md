@@ -4,6 +4,8 @@ team members: (along with student id)
 
 Jiaqi Jing (29472947)
 
+Karl Klaffenbach (52619040)
+
 [please put your names here]
 
 # Executive Summary
