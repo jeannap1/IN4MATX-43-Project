@@ -10,6 +10,8 @@ Jeanna Park (jeannap1 / 24173147)
 
 Akilan Paramasivam (akilanp / 30269373)
 
+Ronald Wen (ronaldmw / 46986686 )
+
 [Please Add your names and ids]
 
 # Executive Summary
