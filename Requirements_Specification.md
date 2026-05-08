@@ -226,7 +226,39 @@ Because the app is meant to enable communication and contact with other users, t
       * User submits an event missing required information (e.g., no time/location).
       * App rejects submission.
       * App prompts user to complete missing fields.
+---
+# Non-Functional Requirements
 
+## Performance
+* App must load user list within 2 seconds
+* Map rendering must update in real-time (under 1 second delay)
+* Search filters must return results within 3 seconds
+* Location updates must sync within 5 seconds
+
+## Security
+* All data transmitted over HTTPS (encrypted in transit)
+* Passwords must be hashed (never stored in plain text)
+* Blocked users must be completely hidden from each other
+* User location data must be encrypted at rest
+* Users under 18 have restricted messaging (safety feature)
+
+## Usability
+* App must work on screens 4.5 inches to 6.5 inches
+* All critical features accessible within 3 taps
+* First-time users understand core features in under 2 minutes
+* Text readable without zooming (minimum 12pt font)
+
+## Reliability
+* App uptime of 99.5% (max 3.6 hours downtime per month)
+* No data loss when network disconnects
+* Auto-reconnection when connectivity returns
+* Database backups daily
+
+## Scalability
+* Must support 10,000+ concurrent users
+* Must handle 100,000+ total users
+* Location database indexed for fast proximity queries
+  
 ---
 
 ## UI/UX Mockups
