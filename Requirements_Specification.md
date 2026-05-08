@@ -1,6 +1,6 @@
 # Software Name: GoingOutside
 
-team members: (along with student id)
+## Team Members (along with student ID)
 
 Jiaqi Jing (jjing5 / 29472947)
 
@@ -10,27 +10,31 @@ Jeanna Park (jeannap1 / 24173147)
 
 Akilan Paramasivam (akilanp / 30269373)
 
-Ronald Wen (ronaldmw / 46986686 )
+Ronald Wen (ronaldmw / 46986686)
 
-[Please Add your names and ids]
+---
 
 # Executive Summary
 
-GoingOutside is a social application that serves as a Find My for discoviering people nearby with shared interests, hobbies, and passions. The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. In a world that consists of many thigns, sometimes people often just want a way to filter and connect with others who share specific interests. That being said, this app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements. Additionally, the application provides pre-made subgroups of common interests that allow users to join this big community, reducing the amount of filtering and searching. Here is the run down:
+GoingOutside is a social application that serves as a Find My for discovering people nearby with shared interests, hobbies, and passions. The app is geared toward everyday users who wish to find their community and connect with others who share similar interests. The goal of this app is to allow users from all over the world to find others in their community, and allow users the opportunity to connect with those they might have otherwise never met. In a world that consists of many things, sometimes people often just want a way to filter and connect with others who share specific interests. This app provides a solution by allowing users to use keywords to filter through nearby users of the app in order to find the people who most closely share their key interests and meet predesignated requirements. Additionally, the application provides pre-made subgroups of common interests that allow users to join this big community, reducing the amount of filtering and searching.
 
-Once a user logs into the application, they will be able to filter and find others in their community who share common interests. If they wish, users may also message others with the correct permissions in order to coordinate meetup spots and discuss topics of shared interest. Users will also be able to “friend” other users, saving them to their contacts. Users will be able to enable easy-to-use privacy features that allow for limited messaging and the ability to turn off location-related data sharing to other users.
+Once a user logs into the application, they will be able to filter and find others in their community who share common interests. If they wish, users may also message others with the correct permissions in order to coordinate meetup spots and discuss topics of shared interest. Users will also be able to "friend" other users, saving them to their contacts. Users will be able to enable easy-to-use privacy features that allow for limited messaging and the ability to turn off location-related data sharing to other users.
 
-# Application Context / Environmental Constraints:
+---
+
+# Application Context / Environmental Constraints
 
 The app will run primarily on users' smartphones (both iOS and Android devices), but also be available as both a website and executable application on desktop.
 
 For location services, the app will depend on the device having built-in location-sharing tools, which are already present on most modern hardware, though the user will have to grant the application permission to access these features. As privacy features will play a large part in location-sharing, the user will have the option to not share their location to other users through refusing the app's permissions requests. Of course, this means that if users want to be able to share their location to others through the app, their hardware will need to support location sharing.
 
-Because the app is meant to enable communication and contact with other users, the app will need to connect to one of several main servers across the world. The app will need to send and receive data to and from that server, in order to access data sent by other users. Devices of users that are near one another will need to 
+Because the app is meant to enable communication and contact with other users, the app will need to connect to one of several main servers across the world. The app will need to send and receive data to and from that server in order to access data sent by other users. Devices of users that are near one another will need to communicate through the central server to exchange location and interest data in real-time or near real-time to enable the proximity-based matching features.
 
-# Functional Requirements:
+---
 
-* **Users will be able to specify a range around which they will be notified of other users who match their interests. For example, if a user sets a distance of 5 miles, they will be notified about peolpe who are within the 5 mile radius. Users can also optionally specify a minimum distance, within which they won't be notified of any users inside that area.**
+# Functional Requirements
+
+* **Users will be able to specify a range around which they will be notified of other users who match their interests. For example, if a user sets a distance of 5 miles, they will be notified about people who are within the 5 mile radius. Users can also optionally specify a minimum distance, within which they won't be notified of any users inside that area.**
   * Pros:
     * Users being able to specify a maximum distance allows for enhanced convenience, as they won't be notified of anyone who lives too far away and would be cumbersome to meet up with.
     * Users being able to specify a minimum distance allows users to make an effort to go outside of their comfort zone and meet new people outside of their community.
@@ -56,17 +60,18 @@ Because the app is meant to enable communication and contact with other users, t
       * User navigates to the Minimum User Distance field and enters 20
       * User attempts to exit the Settings menu, upon attempting to save preferences the app displays an error
       * App asks user to please ensure that the Minimum distance is strictly less than the Maximum distance.
+
 * **Users will be able to subscribe to multiple different interests or hashtags.**
   * Pros:
     * Users can learn multiple different hobbies instead of being stuck to just one.
-    * Users can meet more people since they share a wider variety of interests, and can also identify other users who they share multuple interests with,
+    * Users can meet more people since they share a wider variety of interests, and can also identify other users who they share multiple interests with.
   * Cons:
     * The map will look more confusing, since it will have to identify what specific hobbies are shared between the users, either through popups or random color-coding.
     * Allowing users to select as many interests as they want could lead to them choosing interests they are only barely interested in, which lowers the quality of meetups that happen through those interests. With only one option, users are essentially forced to choose what they like the most, leading to better interactions.
   * Use Cases:
     * Basic Flow:
       * User navigates to Profile page
-      * User inputs several keywords / hashtags into the "Interests" field
+      * User inputs several keywords or hashtags into the "Interests" field
       * User navigates back to main screen, sees other users with those same interests
     * Alternate Flow:
       * User navigates to Profile page
@@ -79,13 +84,14 @@ Because the app is meant to enable communication and contact with other users, t
       * User only has one interest set
       * User attempts to remove that interest
       * App displays error message, stating that all users must have at least one interest stated in order to see other users
+
 * **Users will be able to add bios to their profile, describing themselves and their interests.**
   * Pros:
     * This allows users to provide more depth into their interests, which is important for broader hobbies like "music" or "hiking."
     * Users can better communicate their goals with meeting up, like how much they enjoy a specific hobby, and at what level they can do it.
   * Cons:
     * This allows users to easily lie about themselves or exaggerate their hobbies, eventually rendering this feature useless.
-    * Users may find it intimidating to add a bio, leading to empty or nondescriptive bios
+    * Users may find it intimidating to add a bio, leading to empty or nondescriptive bios.
   * Use Cases:
     * Basic Flow:
       * User navigates to their Profile
@@ -102,6 +108,7 @@ Because the app is meant to enable communication and contact with other users, t
       * User navigates to Profile section, adds more to their bio
       * User adds too much to their Bio and attempts to save changes by exiting
       * App sends error message, stating that Bio is too long; Bio should be concise
+
 * **Users will be able to enable filters to search for other users with specified interests or qualities in their area.**
   * Pros:
     * Filters make it easier for users to find people who closely match what they are looking for.
@@ -109,7 +116,7 @@ Because the app is meant to enable communication and contact with other users, t
   * Cons:
     * Too many filters may make the app feel complicated or overwhelming.
     * Strict filters may prevent users from meeting people they would still enjoy connecting with.
-  * Use cases:
+  * Use Cases:
     * Basic Flow:
       * User opens the search/filter page.
       * User selects interests, qualities, and distance preferences.
@@ -123,13 +130,14 @@ Because the app is meant to enable communication and contact with other users, t
       * User tries to search without internet or location access.
       * App displays an error message.
       * App asks the user to reconnect or enable location permissions.
+
 * **As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.**
   * Pros:
     * This encourages safety by allowing users to block online harassment or spam. This also aligns with privacy practices.
-    * This feature is important for vulerable users and users that are under the age of 18.
+    * This feature is important for vulnerable users and users that are under the age of 18.
   * Cons:
-    * In the case the user is in a group chat and a blocked person is on there, it can result in applicaiton issues.
-    * If the user has too many blocked individuals, it can lear to overlfow and hinder the applications functionality
+    * In the case the user is in a group chat and a blocked person is on there, it can result in application issues.
+    * If the user has too many blocked individuals, it can lead to overflow and hinder the application's functionality.
   * Use Cases:
     * Basic Flow:
       * User receives a harmful message from another user
@@ -138,59 +146,62 @@ Because the app is meant to enable communication and contact with other users, t
       * App hides previous conversation
       * User can no longer see other user, other user can no longer see main user
     * Alternate Flow:
-      * Main user receives harmful message from User #2
-      * Main user attempts to block User #2, accidentally blocks User #3
-      * Main user can no longer see conversation with User #3
+      * Main user receives harmful message from User 2
+      * Main user attempts to block User 2, accidentally blocks User 3
+      * Main user can no longer see conversation with User 3
       * Main user realizes their mistake and navigates to "Blocked Users" page
-      * Main user unblocks User #3
-      * Main user & User #3's conversation appears again
-      * Main user actually blocks User #2
-      * Main user can no longer see conversation with User #2
+      * Main user unblocks User 3
+      * Main user & User 3's conversation appears again
+      * Main user actually blocks User 2
+      * Main user can no longer see conversation with User 2
     * Exception Flow:
-      * User #2 blocks Main User
-      * Main User attempts to block User #2
-      * Option for blocking User #2 is not displayed, as they are already blocked from Main User
+      * User 2 blocks Main User
+      * Main User attempts to block User 2
+      * Option for blocking User 2 is not displayed, as they are already blocked from Main User
+
 * **Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.**
   * Pros:
     * Users can have increased privacy if they so desire, aligning with the app's emphasis on privacy controls.
-    * Users can stay safe as bad actors will be prevented from fully seeing every other users' location. If a user feels unsafe or uncomfortable, this feature allows them more control over what they can share and what others can see in relation to them.
-    * This feature allows for increased customizable such that a user can tailor their experience on the app more easily.
+    * Users can stay safe as bad actors will be prevented from fully seeing every other user's location. If a user feels unsafe or uncomfortable, this feature allows them more control over what they can share and what others can see in relation to them.
+    * This feature allows for increased customizability such that a user can tailor their experience on the app more easily.
   * Cons:
     * If this feature becomes very popular, it may be difficult for users to find others as many people will have their location turned off. This has the potential to stagnate the app's growth through making it difficult for users to find each other very easily.
     * Because users can customize when and where their location is shared, there is a possibility for confusion, as a user may expect that their location is turned off when it is actually on, or vice versa. This added complexity of location being shared/not shared may cause users to feel uncertainty with when/where their location is being shared to.
-  * Use cases:
-    * Baisc flow:
-      * Users enter their settings > privacy > location controls
-      * There is an option to turn off location entirely or to a specific group (or individual)
-      * The app will alert the user that location is hidden by alerting them
-    * Alternative flow:
-      * The user turns off location availability but only for a scheduled amount of time
-      * For example, the user might set a scheudle for location to be off during the night but automatically turns on in the day.
-    * Exceptional flow:
-      * GPS, location or wifi signas are weak, which does not allow the user to make any changes at the moment
-      * The app uses the last status until the user has access to stronger signals.
-* **Users will be able to report inappropriate or unsafe behavior, and if a user has been reported too many time recently, software modifiers will verify that. If true, there will be an alert shown on their file which the user himself and other users can all see.**
-  * Pros:
-    * By reporting inappropriate behavior, user satefy can be further secured. In this way people are contibuting to a safer community
-    * If a user tries to connect to someone, but sees the alert of too many appropriate actions. He then may not want to connect anymore, thus preventing potential harmness.
-  * Cons:
-    * Users can group up and malicious report someone together. In this case, even if someone behave normally, he may be influenced despite all his actions are safe and good.
-    * This will significantly add to the work load of software modifiers if people just report whatever they want.
   * Use Cases:
     * Basic Flow:
-      * User click the report button.
-      * User describes the behavior they feel unappropriate, and then sumbit.
-      * If someone get reported many times, software modifiers receive that information and review the reports.
+      * Users enter their settings through privacy then location controls
+      * There is an option to turn off location entirely or to a specific group (or individual)
+      * The app will alert the user that location is hidden by alerting them
+    * Alternate Flow:
+      * The user turns off location availability but only for a scheduled amount of time
+      * For example, the user might set a schedule for location to be off during the night but automatically turns on in the day.
+    * Exception Flow:
+      * GPS, location or WiFi signals are weak, which does not allow the user to make any changes at the moment
+      * The app uses the last status until the user has access to stronger signals.
+
+* **Users will be able to report inappropriate or unsafe behavior, and if a user has been reported too many times recently, software moderators will verify that. If true, there will be an alert shown on their file which the user themselves and other users can all see.**
+  * Pros:
+    * By reporting inappropriate behavior, user safety can be further secured. In this way people are contributing to a safer community.
+    * If a user tries to connect to someone, but sees the alert of too many inappropriate actions, they then may not want to connect anymore, thus preventing potential harm.
+  * Cons:
+    * Users can group up and maliciously report someone together. In this case, even if someone behaves normally, they may be flagged despite all their actions being safe and good.
+    * This will significantly add to the workload of software moderators if people just report whatever they want.
+  * Use Cases:
+    * Basic Flow:
+      * User clicks the report button.
+      * User describes the behavior they feel is inappropriate, and then submits.
+      * If someone gets reported many times, software moderators receive that information and review the reports.
       * If reports make sense, an alert will show on the user's profile being reported. If not, nothing happens.
     * Alternate Flow:
-      * User click the report button.
-      * During describing, the user feels that that behavior is actually acceptable and changes mind.
+      * User clicks the report button.
+      * During describing, the user feels that the behavior is actually acceptable and changes mind.
       * User cancels reporting and nothing happens.
     * Exception Flow:
-      * User click the report button with no internet connection.
-      * User describe the behaviro they feel unappropriate, and then sumbit.
-      * Since there's no internet, submittion fails and user receives an error message.
+      * User clicks the report button with no internet connection.
+      * User describes the behavior they feel is inappropriate, and then submits.
+      * Since there's no internet, submission fails and user receives an error message.
       * Report cancels.
+
 * **Users can create and join scheduled community events based on shared interests.**
   * Pros:
     * Creates stronger community engagement by supporting group-based interaction rather than only individual matching.
@@ -202,7 +213,7 @@ Because the app is meant to enable communication and contact with other users, t
     * Low attendance or abandoned events may reduce trust in the feature.
   * Use Cases:
     * Basic Flow:
-      * User clicks the “Create Event” button.
+      * User clicks the "Create Event" button.
       * User enters event details (title, description, location, time, associated interest tags).
       * User submits the event.
       * App publishes the event to nearby relevant users.
@@ -215,6 +226,14 @@ Because the app is meant to enable communication and contact with other users, t
       * User submits an event missing required information (e.g., no time/location).
       * App rejects submission.
       * App prompts user to complete missing fields.
+
+---
+
+## UI/UX Mockups
+
+**Rough Profile Sketch:**
+
+![Profile Sketch](https://github.com/user-attachments/assets/89a04cac-2de5-4eb3-b3bf-7f5181a2f9e9)
 
 **Rough Profile Sketch:**
 <img width="406" height="599" alt="image" src="https://github.com/user-attachments/assets/89a04cac-2de5-4eb3-b3bf-7f5181a2f9e9" />
