@@ -60,6 +60,31 @@ Backend:
 
 Messages will be sent between the client and the server using HTTP / REST API. Python will use FastAPI on the backend to handle POST and GET requests from the database. Requests need to be sent frequently from the client to the server, and the server needs to also respond to the client in order to give it information relating to users. The client will often need to make POST requests to update information in the main database, such as users’ account/settings information (specifications for being notified of other potential hiking partners, whether or not to enable location sharing, etc). The client will also need to make frequent GET requests to retrieve information (such as the IDs of all users within a particular range of another user, information about certain users that the client wants to message, etc).
 
+Sub part:
+Design Patterns Used
+
+
+1. Microservices Architecture
+   - User Service (profiles, bios)
+   - Location Service (nearby hikers)
+   - Messaging Service (chat)
+   - Notification Service (alerts)
+   - Benefit: If one service crashes, others still work independently
+
+
+2. Client-Server Model
+   - Client: Web browser (UI logic, React frontend)
+   - Server: Python backend (business logic, privacy enforcement)
+   - Benefit: Privacy rules enforced server-side, users cannot hack the app
+
+
+3. MVC Pattern (Frontend)
+   - Model: User data, nearby hikers list
+   - View: Map display, chat window
+   - Controller: Event handlers, API calls
+   - Benefit: Organized code structure, easier testing and maintenance
+
+
 **Examples of Component Functions and Connector Communications**
 
 Examples of Components:
@@ -199,6 +224,21 @@ Prototype Interface:
 <img width="1918" height="990" alt="image" src="https://github.com/user-attachments/assets/85b10f88-d7ef-4ebd-a681-db67f434e7fd" />
 
 For now, we have not implemented an actual server connection, so fake users are utilized that send messages from a predefined list of responses:
+
+What We Learned:
+Component design matters for user experience
+* Team alignment on visual design takes multiple iterations
+* UI mockups help clarify requirements before backend development
+
+Challenges:
+* Finding a design aesthetic everyone agreed on
+* Balancing feature visibility with minimalist design
+
+Next Steps:
+* Build backend services (User, Location, Messaging)
+* Connect frontend mockup to real HTTP endpoints
+* Implement WebSocket for real-time features
+* Add authentication and database
 
 
 <img width="563" height="242" alt="image" src="https://github.com/user-attachments/assets/e5271528-1272-47c0-9ce8-c2fc78d5d286" />
