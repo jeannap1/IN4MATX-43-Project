@@ -68,14 +68,14 @@ Functions and Connector Communications:
 		* openSettings() -> void: Navigates user to settings/account page
 		* saveUserAccountData() -> void: Sends the user’s settings/account data (updated to only request users between 3-20 miles away) to backend to store in database
 		* openMap() -> void: Navigates user to map page
-		* getUsers(UserInfo info) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (between 3-20 miles away) when the main user pulls up a map
+		* getUsers(userID) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (between 3-20 miles away) when the main user pulls up a map
 	* Alternate Flow:
 		* openMap() -> void: Navigates user to map page
-		* getUsers(UserInfo info) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (up to 20 miles) when the main user pulls up a map
+		* getUsers(userID) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (up to 20 miles) when the main user pulls up a map
 		* openSettings() -> void: Navigates user to settings/account page
 		* saveUserAccountData() -> void: Sends the user’s settings/account data (updated to only request users up to 20 miles away) to backend to store in database
 		* openMap() -> void: Navigates user to map page
-		* getUsers(UserInfo info) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (up to 20 miles away) when the main user pulls up a map. Returns a list of users that meet the specifications
+		* getUsers(userID) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (up to 20 miles away) when the main user pulls up a map. Returns a list of users that meet the specifications
 	* Exception Flow:
 		* openSettings() -> void: Opens the settings/account menu 
 		* saveUserAccountData() -> void: Attempts to send the user’s settings/account data (updated to only request users above 20 and below 10 miles away) to the backend to store in the database. Throws an error due to the user entering invalid parameters into the settings form.
@@ -110,33 +110,33 @@ Functions and Connector Communications:
 		* openSettings() -> void: Navigates the user to the settings/filter page
 		* saveUserAccountData() -> void: Sends the user’s settings/account data (updated to only request users between 3-20 miles away, who only love long hikes) to backend to store in database
 		* openMap() -> void: Navigates user to map page
-		* getUsers(UserInfo) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (between 3-20 miles away, love long hikes) as the main user has opened the map page
-		* getUserData(UserID) -> UserData: Requests information about a specific user displayed on the map from the backend to display on-screen; requests using user ID that was previously sent to the client
-		* sendFriendRequest(UserID) -> void: Sends a friend request to a specific user based on ID; sends request to backend which saves info in database and sends it to the other user’s client
-		* sendMessage(UserID, string) -> void: Sends message (in this case, “Hello, nice to meet you!”) to the specific user based on ID; sends request to backend and saves conversation contents into a part of the database
+		* getUsers(userID) -> List<User>: Requests a list of users from the database that fall within the user’s requirements (between 3-20 miles away, love long hikes) as the main user has opened the map page
+		* getUserData(userID) -> UserData: Requests information about a specific user displayed on the map from the backend to display on-screen; requests using user ID that was previously sent to the client
+		* sendFriendRequest(userID) -> void: Sends a friend request to a specific user based on ID; sends request to backend which saves info in database and sends it to the other user’s client
+		* sendMessage(userID, string) -> void: Sends message (in this case, “Hello, nice to meet you!”) to the specific user based on ID; sends request to backend and saves conversation contents into a part of the database
 	* Alternate Flow:
 		* openSettings() -> void: Navigates the user to the settings/filter page
 		* saveUserAccountData() -> void: Sends the user’s settings/account data (updated to only request users between 19-20 miles away, who only love long hikes, play tennis and the piano) to backend to store in database
 		* openMap() -> void: Navigates user to map page
-		* getUsers(UserInfo) -> List<User>: Requests a list of users from the database (that fall within the user’s aforementioned requirements) as the main user has opened the map page
-		* getUserData(UserID) -> UserData: Requests information about a specific user displayed on the map from the backend to display on-screen; requests using user ID that was previously sent to the client. In this case, because the user’s requirements are so specific, no users are returned from the database.
+		* getUsers(userInfo) -> List<User>: Requests a list of users from the database (that fall within the user’s aforementioned requirements) as the main user has opened the map page
+		* getUserData(userID) -> UserData: Requests information about a specific user displayed on the map from the backend to display on-screen; requests using user ID that was previously sent to the client. In this case, because the user’s requirements are so specific, no users are returned from the database.
 		* displayWarningMessage(string) -> void: Because the user has such narrow requirements such that no corresponding users can be displayed, this function will display a warning message on-screen stating that the user should broaden their requirements to find more users.
 		* The user follows the above steps once more, except they specify only the requirement for users between 10-20 miles. The getUserData function returns 10 users to be displayed on the map.
-		* sendFriendRequest(UserID) -> void: Sends a friend request to a specific user based on ID; sends request to backend which saves info in database and sends it to the other user’s client
-		* sendMessage(UserID, string) -> void: Sends message (in this case, “Hello, nice to meet you!”) to the specific user based on ID; sends request to backend and saves conversation contents into a part of the database
+		* sendFriendRequest(userID) -> void: Sends a friend request to a specific user based on ID; sends request to backend which saves info in database and sends it to the other user’s client
+		* sendMessage(userID, string) -> void: Sends message (in this case, “Hello, nice to meet you!”) to the specific user based on ID; sends request to backend and saves conversation contents into a part of the database
 	* Exception Flow:
 		* openMap() -> void: Attempts to navigate user to map page. An exception is thrown as the map cannot be displayed due to the user having no internet connection. A blank map is instead displayed.
 		* displayErrorMessage(string) -> void: An error message is displayed telling the user that they have not connected to the internet.
 * As part of our emphasis on privacy controls, users will be able to block other users, preventing any sort of further interaction.
 	* Basic Flow:
 		* searchUser() -> User: This function allows the user to search for a user by name, id (only available if the user interacted with them) or by phone contacts (if integration exists). If a user is clicked, this shows a menu that allows blocking always, while allowing friending/viewing profile if have each other’s contact info or have communicated on the app.
-		* blockUser(User) -> void: This function adds the inputted user to the list of blocked users for the user who requested to block, which will prevent any chat communication and remove friend status if it's there. The blocked user will also no longer be able to see the user who blocked and their bio them if they attempt to search them or see them through the map.
+		* blockUser(userID) -> void: This function adds the inputted user to the list of blocked users for the user who requested to block, which will prevent any chat communication and remove friend status if it's there. The blocked user will also no longer be able to see the user who blocked and their bio them if they attempt to search them or see them through the map.
 	* Alternate Flow:
 		* viewProfile() -> A user can view the shortened profile of another user through group chats or through maps. The shortened profile has a button for blocking that user.
-		* blockUser(User) -> void: This function adds the inputted user to the list of blocked users for the user who requested to block, which will prevent any chat communication and remove friend status if it's there. The blocked user will also no longer be able to see the user who blocked and their bio them if they attempt to search them or see them through the map.
+		* blockUser(user) -> void: This function adds the inputted user to the list of blocked users for the user who requested to block, which will prevent any chat communication and remove friend status if it's there. The blocked user will also no longer be able to see the user who blocked and their bio them if they attempt to search them or see them through the map.
 	* Exception Flow:
 		* searchUser() -> User: This function allows the user to search for a user by name, id (only available if the user interacted with them) or by phone contacts (if integration exists).
-		* FailedConnectionException(): If any data fails to load from the database within a given time, this exception appears.
+		* FailedConnectionError(): If any data fails to load from the database within a given time, this exception appears.
 * Users will also be able to limit when and where their location is shared, preventing other users from seeing their location at any time.
 	* Basic Flow:
 		* openSettings() -> void: Navigates the user to the main settings page
@@ -165,7 +165,7 @@ Functions and Connector Communications:
 		* withdrawReport(userID, report) allows users to withdraw a report before software moderators handles it.
 	* Exception Flow:
 		* submitReport(userID, target_ID, reason) allows users to reports other users’ improper behavior. 
-		* FailedConnectionException() returns an error message because of no internet connection.
+		* FailedConnectionError() returns an error message because of no internet connection.
 * Users will be able to see alerts related to nearby areas, such as forest fire or suspicious people nearby. In this way they can escape from potential danger.
 	* Basic Flow:
 		* createAlert(location, reason) on the system side will create alerts on specified location.
