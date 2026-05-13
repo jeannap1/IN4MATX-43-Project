@@ -9,40 +9,41 @@
 **Platforms**
 
 We want to focus our software on being compatible with web browsers. The front end of our application will run as a web application that works on any device: Windows, Mac, Chromebooks, etc. The benefits of running it as a web application are that users don’t have to download the app, and there are no download requirements. In addition, our code base covers the usability for all platforms (like Windows and Mac). However, the drawbacks of this are that it may not be very convenient since this application only works on web browsers. In addition, there might be some trouble with offline and performance issues since web applications require applications to work online only. Since most users are used to using apps, there might be less access to device features that the users are used to using. 
+
 Once we successfully implement the website, we will make a mobile app for our application:
 	* Allows more useful features, like location sharing during hikes
 	* This is harder to implement since the tech stack is a little more complex
 	* Backend should remain unchanged
 
-
+**Programming Languages**
 Frontend:
-JavaScript
+	* JavaScript
 Benefits:
-Works well with HTML/CSS, which is needed for webpages
-Easy for AI to generate decent code since HTML/CSS/JS is very popular
-Developing JS apps is faster since JS is easier to use
+	* Works well with HTML/CSS, which is needed for webpages
+	* Easy for AI to generate decent code since HTML/CSS/JS is very popular
+	* Developing JS apps is faster since JS is easier to use
 Drawbacks:
-Type related bugs may be harder to diagnose with JS
-JavaScript has many different functions and events that are often unintuitive, making it necessary to consult documentation more often than other languages.
-React
+	* Type related bugs may be harder to diagnose with JS
+	* JavaScript has many different functions and events that are often unintuitive, making it necessary to consult documentation more often than other languages.
+	* React
 Benefits:
-Using React alongside JavaScript/TypeScript is the industry standard nowadays for creating websites, so we will have access to much documentation.
-Because nearly all modern websites use React, AI agents like Claude will be able to work with it more easily due to an abundance of information on how it is implemented and used.
-React is much easier to use than native HTML/JavaScript/CSS as its component-based system lends itself to increased functionality and ease of use.
+	* Using React alongside JavaScript/TypeScript is the industry standard nowadays for creating websites, so we will have access to much documentation.
+	* Because nearly all modern websites use React, AI agents like Claude will be able to work with it more easily due to an abundance of information on how it is implemented and used.
+	* React is much easier to use than native HTML/JavaScript/CSS as its component-based system lends itself to increased functionality and ease of use.
 Drawbacks:
-Because React is component-based, using AI agents could result in problems as one small problem with the structure of components could cause some parts of the website to function incorrectly. In React, if a top-level component is rerendered, all bottom components are also rerendered. If the AI has the wrong ordering for even one component, we could run into fundamental structural issues that would cause us to have to rewrite the component tree (such as one component causing a rerender of another when it shouldn’t, resetting data).
-Backend: Python
+	* Because React is component-based, using AI agents could result in problems as one small problem with the structure of components could cause some parts of the website to function incorrectly. In React, if a top-level component is rerendered, all bottom components are also rerendered. If the AI has the wrong ordering for even one component, we could run into fundamental structural issues that would cause us to have to rewrite the component tree (such as one component causing a rerender of another when it shouldn’t, resetting data).
+Backend: 
+	* Python
 Benefits:
-Python is one of the easiest programming languages to use and is extremely high-level. This will reduce the actual volume of code that needs to be written.
-Because Python is used almost everywhere, similar to React/JavaScript, AI agents will be able to use it easily.
-Python has access to HTTP-based libraries that allow for the retrieval of data. These libraries can interface with the JavaScript-based frontend nicely;
-Python is used a lot in tech stacks for the backend alongside JavaScript-based frontends, so AI agents will be able to use it alongside JavaScript/React easily. There also will likely be much documentation on how to use it
+	* Python is one of the easiest programming languages to use and is extremely high-level. This will reduce the actual volume of code that needs to be written.
+	* Because Python is used almost everywhere, similar to React/JavaScript, AI agents will be able to use it easily.
+	* Python has access to HTTP-based libraries that allow for the retrieval of data. These libraries can interface with the JavaScript-based frontend nicely;
+	* Python is used a lot in tech stacks for the backend alongside JavaScript-based frontends, so AI agents will be able to use it alongside JavaScript/React easily. There also will likely be much documentation on how to use it
 Drawbacks:
-Python is slow compared to other lower-level languages like C++ or Java. This shouldn’t be much of a problem, however, because the backend won’t be doing too much computation, just making protocol requests to the database and back.
-Python does not have static type checking, which leads to increased runtime errors. For example, it is very easy to accidentally pass the wrong variables to a function or use the wrong types. These errors would only present themselves when running the program.
-Communication Protocols
-Describe what messages need to be sent and/or requested from each component or part of the system to other components or parts of the system. Define how those messages will be sent (e.g., HTTP requests, remote procedure calls (RPC), TCP sockets, UDP sockets). 
-
+	* Python is slow compared to other lower-level languages like C++ or Java. This shouldn’t be much of a problem, however, because the backend won’t be doing too much computation, just making protocol requests to the database and back.
+	* Python does not have static type checking, which leads to increased runtime errors. For example, it is very easy to accidentally pass the wrong variables to a function or use the wrong types. These errors would only present themselves when running the program.
+	
+**Communication Protocols**
 
 Messages will be sent between the client and the server using HTTP / REST API. Python will use FastAPI on the backend to handle POST and GET requests from the database. Requests need to be sent frequently from the client to the server, and the server needs to also respond to the client in order to give it information relating to users. The client will often need to make POST requests to update information in the main database, such as users’ account/settings information (specifications for being notified of other potential hiking partners, whether or not to enable location sharing, etc). The client will also need to make frequent GET requests to retrieve information (such as the IDs of all users within a particular range of another user, information about certain users that the client wants to message, etc).
 Examples of Component 
