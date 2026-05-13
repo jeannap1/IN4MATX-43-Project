@@ -1,4 +1,15 @@
 **Overall Architectural Summary**
+* Team members:
+  
+  * Jiaqi Jing (jjing5 / 29472947)
+  
+  * Karl Klaffenbach (kklaffen / 52619040)
+  
+  * Jeanna Park (jeannap1 / 24173147)
+
+  * Akilan Paramasivam (akilanp / 30269373)
+  
+  * Ronald Wen (ronaldmw / 46986686)
 
 * “GoingOutside” is a social platform for users who are interested in hiking, and allows them to connect with other people with this interest. This includes finding nearby hikers with location services, messaging each other, and finding community trail events and recommended trails by other hikers.
 * Our software is going to run on the web browsers, and the part where the user interacts with. It is going to show a map with all hikers who have their location services on and are near the user, allowing the user to filter and set distance ranges, and handle messages and chat. Users can also browse recommended trails from other hikers, including other trails recommended by friends or hikers nearby. They are also able to browse trending trails based on reviews and previous hikers' comments. 
