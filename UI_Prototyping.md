@@ -40,6 +40,14 @@ This is an example menu that a user can see when they select a person to add as 
 
 This is the confirmation screen that a user sees when they have successfully added a friend. It communicates to the user that they have successfully added this friend and that the connection has been made on the backend. The design is clear and simple, reminding the user of the person they just added as a friend and communicating that the transaction was successful.
 
+<img width="542" height="461" alt="Screenshot_2026-05-26_at_9 37 11_PM" src="https://github.com/user-attachments/assets/fac5b66a-2da5-4609-9857-8be78092eb71" />
+
+This is the general UI for the Messages page, allowing users to communicate with each other easily.
+
+<img width="1063" height="652" alt="Screenshot_2026-05-27_at_10 38 30_AM" src="https://github.com/user-attachments/assets/4b08066f-5222-4379-9200-9c903483321f" />
+
+This is the general UI for the Map page, allowing users to browse hiking tails and see others who they can connect with.
+
 ## Brainstorming
 
 Here is a quick sketch of our general ideas as to what the UI should look like, before we started implementing it on Figma:
