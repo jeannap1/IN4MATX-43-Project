@@ -38,3 +38,8 @@ This is an example menu that a user can see when they select a person to add as 
 
 This is the confirmation screen that a user sees when they have successfully added a friend. It communicates to the user that they have successfully added this friend and that the connection has been made on the backend. The design is clear and simple, reminding the user of the person they just added as a friend and communicating that the transaction was successful.
 
+## Brainstorming
+
+Here is a quick sketch of our general ideas as to what the UI should look like, before we started implementing it on Figma:
+
+<img width="1215" height="1620" alt="IMG_6017" src="https://github.com/user-attachments/assets/32fbd3c4-6fb1-4b3d-ab06-93f9bb84c1ff" />
