@@ -1,7 +1,7 @@
 Date: May 25, 2026
-- In person meeting to discuss further implementations on the UI
+- In person meeting to discuss further implementations on the UI (except Ronald)
   
-Group members: Aklian Paramasivam, Karl Klaffeback, Jeanna Park, Jiaqi Jing
+Group members: Aklian Paramasivam, Karl Klaffeback, Jeanna Park, Jiaqi Jing (Ronald Wen online)
 - This was an in-person meeting at Langson Library
 (Ronald was online as they were sick and did not want to infect others in person)
 
