@@ -1,3 +1,5 @@
+# General UI / Iteration:
+
 <img width="839" height="600" alt="Screenshot 2026-05-27 130122" src="https://github.com/user-attachments/assets/335f3bb8-9855-4814-aa9f-8de183d06e16" />
 
 This is the welcome page for our application. Since it is a hiking app, we wanted to go for a nature-like vibe that contains real photos of people on trails. As you can see, right below our app's name, there is a get satred button that will lead us into the login page. Like most applications, the three buttons on the top right corner will also us to exapnd our ideas and resources to first time users or frequent users.
