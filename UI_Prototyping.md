@@ -11,7 +11,7 @@ After the user clicks the 'Get started' button, it will directly lead the user i
 After the user makes the account, it will directly lead them to the homepage. In this case, the user signed into the account and is welcomed by the app. There, it shows any recent conversations and also most recent hikes. There are also a couple options the user can do such as go to contacts, their profile, or go on a new hike. In addition, there is also a live map of friends that the user connected with, so if one of their friends were on a hike, they are able to see that.
 
 <img width="835" height="595" alt="Screenshot 2026-05-27 131953" src="https://github.com/user-attachments/assets/7868e4fc-39d8-418a-b115-a18c36bb18c9" />
-Here is an example of what the user woudl see if they pressed the 'New hike' option. There, the user is abke to see the time, distance, and pace, as well as the map of the hiking trail. In addition, the user is also able to see any friends that are on the trail or friends that they are with. 
+Here is an example of what the user would see if they pressed the 'New hike' option. There, the user is abke to see the time, distance, and pace, as well as the map of the hiking trail. In addition, the user is also able to see any friends that are on the trail or friends that they are with. 
 
 
 
