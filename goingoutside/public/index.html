@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoingOutside — Explore, Connect, Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#4A90D9;--blue-dark:#2d6bb5;--black:#111;--white:#fff}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+.page{display:none;min-height:100vh;flex-direction:column}
+.page.active{display:flex}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* LANDING */
+#landing{position:relative;overflow:hidden}
+#landing .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=80') center/cover;opacity:.85}
+nav{position:absolute;top:0;right:0;padding:20px 40px;display:flex;gap:12px;z-index:10}
+.nav-btn{background:rgba(255,255,255,.85);color:var(--black);border:none;border-radius:20px;padding:8px 22px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;cursor:pointer}
+.nav-btn:hover{background:var(--white)}
+.hero{position:relative;z-index:5;margin-top:auto;padding:0 60px 80px}
+.hero h1{font-size:clamp(60px,8vw,108px);font-weight:900;line-height:1}
+.hero p{font-size:22px;font-weight:500;font-style:italic;margin:10px 0 28px;opacity:.9}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:var(--white);border:none;border-radius:40px;padding:17px 40px;font-size:19px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:.2s}
+.btn-primary:hover{background:var(--blue-dark);transform:scale(1.03)}
+
+/* AUTH */
+#auth{background:linear-gradient(160deg,#7a9bb5,#8aabb8 40%,#5a7050 80%,#3a5038);position:relative;overflow:hidden}
+#auth .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=80') center/cover;opacity:.35;filter:blur(3px)}
+.auth-wrap{position:relative;z-index:5;max-width:500px;margin:0 auto;padding:60px 20px 100px}
+.auth-wrap h2{font-size:52px;font-weight:900;color:var(--black);text-align:center;margin-bottom:24px}
+.auth-input{width:100%;background:rgba(255,255,255,.92);border:none;border-radius:30px;padding:15px 22px;font-size:16px;font-family:'Outfit',sans-serif;color:var(--black);margin-bottom:12px;outline:none;transition:.2s}
+.auth-input:focus{background:var(--white);box-shadow:0 0 0 3px rgba(74,144,217,.4)}
+.auth-btn{display:block;margin:18px auto 0;background:var(--black);color:var(--white);border:none;border-radius:20px;padding:12px 36px;font-size:16px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:.2s}
+.auth-btn:hover{background:#333}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed}
+.divider{height:1px;background:rgba(0,0,0,.25);margin:36px 0}
+.error-msg{color:#c0392b;background:rgba(255,255,255,.8);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;text-align:center;margin-top:10px;display:none}
+
+/* TOAST */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#22c55e;color:var(--white);border-radius:30px;padding:13px 30px;font-size:15px;font-weight:700;z-index:9999;display:none}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div class="page active fade" id="landing">
+  <div class="bg"></div>
+  <nav>
+    <button class="nav-btn">About us</button>
+    <button class="nav-btn">Community</button>
+    <button class="nav-btn" onclick="showPage('auth')">Sign in</button>
+  </nav>
+  <div class="hero">
+    <h1>GoingOutside</h1>
+    <p>Explore, Connect, Experience</p>
+    <button class="btn-primary" onclick="showPage('auth')">Get started →</button>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="page" id="auth">
+  <div class="bg"></div>
+  <div class="auth-wrap">
+    <h2>Create account</h2>
+    <input class="auth-input" id="reg-username" type="text" placeholder="Username">
+    <input class="auth-input" id="reg-email" type="email" placeholder="example@gmail.com">
+    <input class="auth-input" id="reg-password" type="password" placeholder="Password (min 6 chars)">
+    <button class="auth-btn" id="reg-btn" onclick="register()">Create account</button>
+    <div class="error-msg" id="reg-error"></div>
+
+    <div class="divider"></div>
+
+    <h2>Sign In</h2>
+    <input class="auth-input" id="login-id" type="text" placeholder="Username / Email">
+    <input class="auth-input" id="login-pass" type="password" placeholder="Password">
+    <button class="auth-btn" id="login-btn" onclick="login()">Sign In</button>
+    <div class="error-msg" id="login-error"></div>
+    <p style="text-align:center;margin-top:20px;font-size:14px;opacity:.7;cursor:pointer" onclick="showPage('landing')">← Back to home</p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById(id);
+  p.classList.add('active','fade');
+  setTimeout(()=>p.classList.remove('fade'),400);
+}
+
+function showError(id,msg){
+  const el=document.getElementById(id);
+  el.textContent=msg;el.style.display='block';
+  setTimeout(()=>el.style.display='none',4000);
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+async function register(){
+  const btn=document.getElementById('reg-btn');
+  const username=document.getElementById('reg-username').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const password=document.getElementById('reg-password').value;
+  if(!username||!email||!password){showError('reg-error','Please fill all fields.');return;}
+  btn.disabled=true;btn.textContent='Creating…';
+  try{
+    const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,email,password}),credentials:'include'});
+    const d=await r.json();
+    if(!r.ok){showError('reg-error',d.error);return;}
+    toast('Welcome, '+d.username+'! Redirecting…');
+    setTimeout(()=>window.location.href='/app',1000);
+  }catch{showError('reg-error','Network error. Is the server running?');}
+  finally{btn.disabled=false;btn.textContent='Create account';}
+}
+
+async function login(){
+  const btn=document.getElementById('login-btn');
+  const identifier=document.getElementById('login-id').value.trim();
+  const password=document.getElementById('login-pass').value;
+  if(!identifier||!password){showError('login-error','Please fill all fields.');return;}
+  btn.disabled=true;btn.textContent='Signing in…';
+  try{
+    const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifier,password}),credentials:'include'});
+    const d=await r.json();
+    if(!r.ok){showError('login-error',d.error);return;}
+    toast('Welcome back, '+d.username+'!');
+    setTimeout(()=>window.location.href='/app',1000);
+  }catch{showError('login-error','Network error. Is the server running?');}
+  finally{btn.disabled=false;btn.textContent='Sign In';}
+}
+
+// If already logged in, skip to /app
+(async()=>{
+  try{
+    const r=await fetch('/api/me',{credentials:'include'});
+    if(r.ok)window.location.href='/app';
+  }catch{}
+})();
+</script>
+</body>
+</html>

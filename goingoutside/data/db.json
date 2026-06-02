@@ -1,0 +1,257 @@
+{
+  "users": [
+    {
+      "username": "demo",
+      "email": "demo@goingoutside.app",
+      "passwordHash": "$2b$12$DPtktOaxHmjF99AoXnFA.uPsiBYZNUL57jcgvc541O7t6rGo/a.DS"
+    }
+  ],
+  "profiles": {
+    "demo@goingoutside.app": {
+      "name": "Jordan Rivers",
+      "email": "demo@goingoutside.app",
+      "location": "Irvine, CA",
+      "bio": "Weekend trail seeker who lives for sunrise summits and a slow coffee on the way down.",
+      "photo": "",
+      "interests": {
+        "difficulty": 3,
+        "distance": 8,
+        "pace": 2.8,
+        "environments": [
+          "Forest",
+          "Mountain",
+          "Coastal"
+        ],
+        "views": [
+          "Waterfalls",
+          "Sunset ridges"
+        ]
+      }
+    }
+  },
+  "friends": [
+    {
+      "id": "abby",
+      "name": "Abby Sing",
+      "initials": "AB",
+      "photo": "/uploads/abby.jpg",
+      "location": "Irvine, CA",
+      "mutual": false,
+      "bio": "Love hiking trails around Orange County!",
+      "lastMessage": "Hike at 3 tmr?",
+      "coords": {
+        "lat": 33.6889,
+        "lng": -117.7686
+      },
+      "interests": {
+        "difficulty": 2,
+        "distance": 5,
+        "pace": 2.4,
+        "environments": [
+          "Coastal",
+          "Forest"
+        ],
+        "views": [
+          "Sunsets",
+          "Tide pools"
+        ]
+      }
+    },
+    {
+      "id": "river",
+      "name": "River Novin",
+      "initials": "RN",
+      "photo": "/uploads/river.jpg",
+      "location": "Costa Mesa, CA",
+      "mutual": true,
+      "bio": "Trail runner and weekend hiker. Always up for an adventure!",
+      "lastMessage": "That works! Irvine Trail sounds good",
+      "coords": {
+        "lat": 33.6695,
+        "lng": -117.842
+      },
+      "interests": {
+        "difficulty": 4,
+        "distance": 14,
+        "pace": 3.6,
+        "environments": [
+          "Mountain",
+          "Desert"
+        ],
+        "views": [
+          "Summit panoramas"
+        ]
+      }
+    },
+    {
+      "id": "trisha",
+      "name": "Trisha Paytas",
+      "initials": "TP",
+      "photo": "/uploads/trisha.jpg",
+      "location": "Newport Beach, CA",
+      "mutual": true,
+      "bio": "Hello! I love to hike so please don't hesitate to connect with me! I can sing while we hike.",
+      "coords": {
+        "lat": 33.715,
+        "lng": -117.768
+      },
+      "interests": {
+        "difficulty": 2,
+        "distance": 4,
+        "pace": 2.2,
+        "environments": [
+          "Coastal"
+        ],
+        "views": [
+          "Wildflowers",
+          "Ocean overlooks"
+        ]
+      }
+    },
+    {
+      "id": "henry",
+      "name": "Henry King",
+      "initials": "HK",
+      "photo": "/uploads/henry.jpg",
+      "location": "Irvine, CA",
+      "mutual": false,
+      "bio": "Hiking enthusiast from Irvine. Let's hit the trails together!",
+      "coords": {
+        "lat": 33.666,
+        "lng": -117.779
+      },
+      "interests": {
+        "difficulty": 3,
+        "distance": 9,
+        "pace": 3,
+        "environments": [
+          "Forest",
+          "Mountain"
+        ],
+        "views": [
+          "Waterfalls"
+        ]
+      }
+    },
+    {
+      "id": "alex",
+      "name": "Alex Miller",
+      "initials": "AM",
+      "photo": "/uploads/alex.jpg",
+      "location": "Laguna Beach, CA",
+      "mutual": true,
+      "bio": "Weekend warrior. Crystal Cove is my favorite spot.",
+      "interests": {
+        "difficulty": 3,
+        "distance": 7,
+        "pace": 2.8,
+        "environments": [
+          "Coastal",
+          "Canyon"
+        ],
+        "views": [
+          "Sunset ridges"
+        ]
+      }
+    },
+    {
+      "id": "pete",
+      "name": "Pete Teller",
+      "initials": "PT",
+      "photo": "/uploads/pete.jpg",
+      "location": "Tustin, CA",
+      "mutual": false,
+      "bio": "Nature photographer and hiker. Come hike with me!",
+      "interests": {
+        "difficulty": 4,
+        "distance": 11,
+        "pace": 2.6,
+        "environments": [
+          "Forest",
+          "Alpine"
+        ],
+        "views": [
+          "Wildlife",
+          "Reflections"
+        ]
+      }
+    },
+    {
+      "id": "raymond",
+      "name": "Raymond Klefstad",
+      "initials": "RK",
+      "photo": "/uploads/klefstad.png",
+      "location": "Irvine, CA",
+      "mutual": true,
+      "bio": "My C++ programs are fast, but I hike even faster. Someday, I hope to be a world class smoker.",
+      "lastMessage": "I don't want to proctor today's quiz, there's too many cheaters to expel. Pull the fire alarm and meet me in SSLH 1200 at 12:30 PM this Thursday so we can go hiking!",
+      "coords": {
+        "lat": 33.644,
+        "lng": -117.842
+      },
+      "interests": {
+        "difficulty": 3,
+        "distance": 8,
+        "pace": 2.7,
+        "environments": [
+          "Forest",
+          "Foothills"
+        ],
+        "views": [
+          "Overlooks"
+        ]
+      }
+    },
+    {
+      "id": "hang",
+      "name": "Hang Du",
+      "initials": "HD",
+      "photo": "/uploads/du.png",
+      "location": "Irvine, CA",
+      "mutual": true,
+      "bio": "I was the one who played the erhu when Oogway floated into the sky. Message me if you want to go hiking in the mountains!",
+      "coords": {
+        "lat": 33.681,
+        "lng": -117.795
+      },
+      "interests": {
+        "difficulty": 4,
+        "distance": 12,
+        "pace": 3.3,
+        "environments": [
+          "Mountain",
+          "Ridgeline"
+        ],
+        "views": [
+          "Sunrise summits"
+        ]
+      }
+    },
+    {
+      "id": "tung",
+      "name": "Tung Tung Tung Sahur",
+      "initials": "TT",
+      "photo": "/uploads/ttts.png",
+      "location": "Irvine, CA",
+      "mutual": false,
+      "bio": "Tung Tung Tung Tung Tung Tung Tung Tung Tung Tung Sahurrrrrrrrrrrr.",
+      "coords": {
+        "lat": 33.7,
+        "lng": -117.745
+      },
+      "interests": {
+        "difficulty": 2,
+        "distance": 6,
+        "pace": 2.5,
+        "environments": [
+          "Canyon",
+          "Coastal"
+        ],
+        "views": [
+          "Lookout points",
+          "Trees"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoingOutside — Explore, Connect, Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#4A90D9;
+  --blue-dark:#2d6bb5;
+  --blue-light:#6aaee8;
+  --green:#4a7c59;
+  --green-dark:#3a5e44;
+  --green-light:#5a9068;
+  --black:#111;
+  --dark:#1a1a1a;
+  --dark2:#222;
+  --gray:#555;
+  --light-gray:#f0f0f0;
+  --white:#fff;
+}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+.page{display:none;min-height:100vh}
+.page.active{display:flex;flex-direction:column}
+
+/* ── NAV ── */
+nav{
+  position:absolute;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:flex-end;align-items:center;
+  padding:20px 40px;gap:12px;
+}
+.nav-btn{
+  background:rgba(255,255,255,0.85);color:var(--black);
+  border:none;border-radius:20px;padding:8px 22px;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;
+  cursor:pointer;transition:.2s;
+}
+.nav-btn:hover{background:var(--white)}
+
+/* ── LANDING (photo) ── */
+#landing{
+  position:relative;
+  background:linear-gradient(160deg,#7a9bb5 0%,#8aabb8 30%,#6a7f6a 70%,#4a5e4a 100%);
+  min-height:100vh;overflow:hidden;
+}
+#landing .hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=80') center/cover;
+  opacity:0.85;
+}
+#landing nav{position:absolute}
+#landing .hero-content{
+  position:relative;z-index:10;
+  padding:0 60px;
+  margin-top:auto;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+#landing h1{
+  font-size:clamp(60px,8vw,110px);
+  font-weight:800;line-height:1;
+  color:var(--white);
+  text-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+#landing .tagline{
+  font-size:24px;font-weight:500;
+  color:var(--white);margin:12px 0 32px;
+  text-shadow:0 1px 8px rgba(0,0,0,0.4);
+  font-style:italic;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--blue);color:var(--white);
+  border:none;border-radius:40px;
+  padding:18px 42px;font-size:20px;font-weight:600;
+  font-family:'Outfit',sans-serif;cursor:pointer;
+  transition:.25s;width:fit-content;
+}
+.btn-primary:hover{background:var(--blue-dark);transform:scale(1.03)}
+.social-icons{
+  position:absolute;bottom:28px;left:60px;
+  display:flex;gap:16px;z-index:10;
+}
+.social-icons svg{width:26px;height:26px;fill:var(--white);opacity:0.85;cursor:pointer}
+.social-icons svg:hover{opacity:1}
+
+/* ── LANDING (illustrated) ── */
+#landing2{
+  background:#5a7a50;
+  position:relative;min-height:100vh;overflow:hidden;
+}
+#landing2 .logo{
+  position:absolute;top:28px;left:40px;
+  font-size:28px;font-weight:800;color:var(--black);z-index:10;
+}
+#landing2 .forest{
+  position:absolute;bottom:0;left:0;right:0;
+}
+#landing2 .cta-box{
+  position:absolute;right:8%;top:50%;transform:translateY(-20%);
+  background:#2d2a1e;color:var(--white);
+  border-radius:12px;padding:24px 40px;
+  font-size:32px;font-weight:700;z-index:10;cursor:pointer;
+  transition:.2s;
+}
+#landing2 .cta-box:hover{background:#3d3a2e;transform:translateY(-20%) scale(1.03)}
+
+/* ── AUTH PAGE ── */
+#auth{
+  background:linear-gradient(160deg,#7a9bb5 0%,#8aabb8 30%,#6a7f6a 70%,#4a5e4a 100%);
+  position:relative;overflow:hidden;min-height:100vh;
+}
+#auth .bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=80') center/cover;
+  opacity:0.4;filter:blur(3px);
+}
+#auth .auth-wrap{
+  position:relative;z-index:5;
+  max-width:520px;margin:0 auto;
+  padding:60px 20px 120px;
+}
+#auth h2{
+  font-size:52px;font-weight:800;
+  color:var(--black);text-align:center;margin-bottom:30px;
+}
+#auth .divider{height:1px;background:rgba(0,0,0,0.3);margin:40px 0}
+.auth-input{
+  width:100%;background:rgba(255,255,255,0.92);
+  border:none;border-radius:30px;
+  padding:16px 24px;font-size:17px;font-family:'Outfit',sans-serif;
+  color:var(--black);margin-bottom:14px;
+  outline:none;transition:.2s;
+}
+.auth-input:focus{background:var(--white);box-shadow:0 0 0 3px rgba(74,144,217,0.4)}
+.auth-btn{
+  display:block;margin:20px auto 0;
+  background:var(--black);color:var(--white);
+  border:none;border-radius:20px;
+  padding:12px 36px;font-size:16px;font-weight:600;
+  font-family:'Outfit',sans-serif;cursor:pointer;transition:.2s;
+}
+.auth-btn:hover{background:#333}
+
+/* ── DASHBOARD ── */
+#dashboard{
+  background:var(--black);
+  flex-direction:row!important;
+  min-height:100vh;
+}
+.sidebar{
+  width:320px;min-width:320px;
+  background:rgba(20,20,20,0.97);
+  padding:32px 24px;
+  display:flex;flex-direction:column;gap:20px;
+  position:relative;
+}
+.sidebar h1{
+  font-size:38px;font-weight:800;
+  color:var(--white);line-height:1.1;
+}
+.sidebar-section{font-size:14px;color:#888;margin-bottom:6px;letter-spacing:.05em}
+.contact-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--white);color:var(--black);
+  border-radius:25px;padding:10px 16px;
+  font-weight:600;font-size:15px;cursor:pointer;
+  transition:.15s;margin-bottom:8px;
+}
+.contact-item:hover{background:#f0f0f0}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:var(--white);
+  flex-shrink:0;overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hike-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);color:var(--black);
+  border-radius:25px;padding:8px 14px;
+  font-weight:500;font-size:14px;margin-bottom:8px;cursor:pointer;
+  transition:.15s;
+}
+.hike-item:hover{background:#f0f0f0}
+.hike-img{width:36px;height:36px;border-radius:50%;background:#888;overflow:hidden;flex-shrink:0}
+.hike-img img{width:100%;height:100%;object-fit:cover}
+.trail-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-left:auto}
+.map-area{
+  flex:1;position:relative;
+  background:#d4d0c8;
+  overflow:hidden;
+}
+.map-area .map-placeholder{
+  width:100%;height:100%;border:none;display:block;
+}
+/* Google Maps containers fill their (position:relative) parent */
+.gmap{position:absolute;inset:0;background:#e5e3df}
+.map-msg{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;color:#666;font-size:15px;line-height:1.5;
+  background:#e5e3df;z-index:1;
+}
+/* Friend popup shown above a map pin (inside a Google InfoWindow) */
+.map-popup{width:200px;text-align:center;font-family:'Outfit',sans-serif;padding:4px 2px}
+.map-popup-pic{
+  width:64px;height:64px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--blue);margin:0 auto 8px;display:block;
+}
+.map-popup-name{font-weight:800;font-size:16px;color:#111;margin-bottom:5px}
+.map-popup-bio{
+  font-size:12.5px;color:#555;line-height:1.45;margin-bottom:12px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.map-popup-btn{
+  background:var(--blue);color:var(--white);border:none;border-radius:18px;
+  padding:8px 20px;font-size:13px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.15s;
+}
+.map-popup-btn:hover{background:var(--blue-dark)}
+.map-placeholder{
+  background:linear-gradient(135deg,#c8cfc0,#d8ddd0);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:#888;flex-direction:column;gap:8px;
+}
+.map-static{
+  width:100%;height:100%;
+  background:url('https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/-117.85,33.67,11,0/800x700@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcDdvd3QifQ.bJjQFSBjhrvinS_9P4yQUg') center/cover;
+  position:relative;
+}
+.map-fallback{
+  width:100%;height:100%;
+  background:#c5cba0;
+  position:relative;
+  overflow:hidden;
+}
+.bottom-btns{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:16px;z-index:10;
+}
+.bottom-btn{
+  background:var(--blue);color:var(--white);
+  border:none;border-radius:30px;padding:14px 28px;
+  font-size:17px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.2s;
+}
+.bottom-btn:hover{background:var(--blue-dark)}
+.bottom-btn.new-hike{font-size:19px;padding:16px 36px}
+.friend-pins{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.pin{
+  position:absolute;
+  width:48px;height:48px;
+  background:var(--blue);
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;
+}
+.pin-inner{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--white);transform:rotate(45deg);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;color:var(--blue);
+}
+
+/* ── HIKE START ── */
+#hike{
+  flex-direction:row!important;
+  background:var(--black);
+}
+.hike-stats{
+  width:320px;min-width:320px;
+  background:var(--black);
+  padding:32px 28px;
+  display:flex;flex-direction:column;gap:0;
+  position:relative;
+}
+.back-btn{
+  background:var(--blue);color:var(--white);
+  border:none;border-radius:25px;padding:10px 20px;
+  font-size:15px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  width:fit-content;margin-bottom:32px;transition:.2s;
+}
+.back-btn:hover{background:var(--blue-dark)}
+.stat-label{font-size:26px;font-weight:700;color:var(--white);margin-bottom:6px}
+.stat-value{font-size:48px;font-weight:800;color:var(--blue);margin-bottom:32px;font-family:'Space Mono',monospace}
+.start-btn{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:var(--white);
+  border:none;border-radius:25px;padding:18px 52px;
+  font-size:24px;font-weight:800;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.start-btn:hover{background:var(--blue-dark)}
+.hike-map{flex:1;position:relative;overflow:hidden}
+
+/* ── HIKE ACTIVE ── */
+#hike-active{
+  flex-direction:row!important;
+  background:var(--black);
+}
+.stats-panel{
+  width:55%;
+  background:rgba(15,15,15,0.97);
+  border-radius:0 30px 30px 0;
+  padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:40px 24px;
+  align-content:center;
+}
+.big-stat{}
+.big-label{font-size:28px;font-weight:700;color:var(--white)}
+.big-val{font-size:60px;font-weight:800;color:var(--blue);font-family:'Space Mono',monospace;line-height:1}
+.small-map{flex:1;position:relative;overflow:hidden}
+
+/* ── CONTACTS ── */
+#contacts{
+  flex-direction:row!important;
+  background:#111;
+}
+.contacts-sidebar{
+  width:340px;min-width:340px;
+  background:rgba(15,15,15,0.97);
+  padding:24px 20px;
+  display:flex;flex-direction:column;
+}
+.user-circle{
+  width:100px;height:100px;border-radius:50%;
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:800;color:var(--black);
+  margin:20px auto 12px;
+}
+.user-name{text-align:center;font-size:18px;font-weight:700}
+.new-badge{display:flex;align-items:center;gap:8px;margin:16px 0 10px;font-size:15px;font-weight:600}
+.new-dot{width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.msg-item{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:10px;cursor:pointer;
+}
+.msg-bubble{
+  background:var(--white);color:var(--black);
+  border-radius:16px;padding:10px 14px;
+  font-size:14px;flex:1;position:relative;
+}
+.msg-unread{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--blue);flex-shrink:0;
+}
+.contacts-main{
+  flex:1;
+  background:rgba(18,18,20,0.98);
+  padding:32px 36px;
+  position:relative;
+}
+.search-title{
+  font-size:52px;font-weight:800;text-align:center;margin-bottom:28px;
+}
+.search-bar{
+  width:100%;background:var(--white);
+  border:none;border-radius:30px;
+  padding:16px 24px;font-size:17px;font-family:'Outfit',sans-serif;
+  color:var(--black);outline:none;margin-bottom:20px;
+}
+.friend-row{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:14px;
+}
+.friend-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:#555;overflow:hidden;flex-shrink:0;
+}
+.friend-avatar img{width:100%;height:100%;object-fit:cover}
+.add-btn{
+  background:var(--white);color:var(--black);
+  border:none;border-radius:25px;padding:10px 22px;
+  font-size:15px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;
+}
+.add-btn:hover{background:#eee}
+.mutual-badge{
+  background:var(--blue);color:var(--white);
+  border-radius:20px;padding:10px 22px;
+  font-size:15px;font-weight:700;
+}
+
+/* ── PROFILE / SETTINGS ── */
+#profile{
+  background:#0f0f0f;
+  align-items:center;
+  overflow-y:auto;
+  padding:32px 16px 64px;
+}
+.settings-card{
+  width:100%;max-width:600px;
+  background:#1a1a1a;
+  border-radius:24px;
+  padding:28px 28px 32px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.settings-title{
+  color:var(--white);font-size:30px;font-weight:800;
+  text-align:center;margin:8px 0 20px;
+}
+.section-title{
+  color:var(--white);font-size:20px;font-weight:700;
+  margin:28px 0 8px;border-top:1px solid #2c2c2c;padding-top:22px;
+}
+.avatar-wrap{
+  position:relative;width:120px;height:120px;margin:4px auto 8px;cursor:pointer;
+}
+.avatar-big{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--blue);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;font-weight:800;overflow:hidden;
+  border:3px solid #2c2c2c;
+}
+.avatar-big img{width:100%;height:100%;object-fit:cover}
+.avatar-cam{
+  position:absolute;bottom:2px;right:2px;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--white);border:2px solid #1a1a1a;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.avatar-wrap:hover .avatar-big{filter:brightness(.85)}
+.link-btn{
+  display:block;margin:0 auto 6px;background:none;border:none;
+  color:#9bbce0;font-size:13px;cursor:pointer;font-family:'Outfit',sans-serif;
+}
+.link-btn:hover{text-decoration:underline}
+.field-label{
+  display:block;color:#aaa;font-size:13px;font-weight:600;
+  margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em;
+}
+.settings-input{
+  width:100%;background:#262626;border:1px solid #383838;
+  border-radius:12px;padding:12px 14px;
+  color:var(--white);font-size:15px;font-family:'Outfit',sans-serif;
+  outline:none;transition:.15s;resize:vertical;
+}
+.settings-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,144,217,.25)}
+.settings-input:disabled{opacity:.6;cursor:not-allowed}
+.slider-row{margin:18px 0}
+.slider-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  color:#ddd;font-size:14px;font-weight:600;margin-bottom:8px;
+}
+.slider-val{color:var(--blue);font-weight:700;font-family:'Space Mono',monospace}
+.slider-row input[type=range]{
+  width:100%;accent-color:var(--blue);height:6px;cursor:pointer;
+}
+.tag-box{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:6px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(74,144,217,.18);color:#bcd8f5;
+  border:1px solid rgba(74,144,217,.4);
+  border-radius:18px;padding:6px 8px 6px 14px;font-size:14px;font-weight:500;
+}
+.tag button{
+  background:rgba(255,255,255,.12);border:none;color:#fff;
+  width:18px;height:18px;border-radius:50%;cursor:pointer;
+  font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.tag button:hover{background:#e25555}
+.tag-add{display:flex;gap:8px;align-items:stretch}
+.tag-add .settings-input{flex:1}
+.tag-add-btn{
+  background:var(--blue);color:var(--white);border:none;border-radius:12px;
+  padding:0 18px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.tag-add-btn:hover{background:var(--blue-dark)}
+.save-btn{
+  display:block;width:100%;margin-top:28px;
+  background:var(--blue);color:var(--white);border:none;border-radius:16px;
+  padding:15px;font-size:17px;font-weight:800;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.2s;
+}
+.save-btn:hover{background:var(--blue-dark)}
+.save-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ── CHAT / MESSAGING ── */
+#chat{background:#0f0f0f}
+.chat-header{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 22px;background:#1a1a1a;border-bottom:1px solid #2c2c2c;
+}
+.chat-peer{display:flex;align-items:center;gap:12px}
+.chat-peer-pic{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--blue);flex-shrink:0}
+.chat-peer-pic img{width:100%;height:100%;object-fit:cover}
+.chat-peer-name{color:var(--white);font-size:18px;font-weight:700;line-height:1.1}
+.chat-peer-status{color:#888;font-size:13px}
+.chat-thread{
+  flex:1;overflow-y:auto;
+  padding:24px 22px;display:flex;flex-direction:column;gap:10px;
+}
+.bubble{
+  max-width:70%;padding:11px 16px;border-radius:20px;
+  font-size:15px;line-height:1.4;word-wrap:break-word;white-space:pre-wrap;
+}
+.bubble.them{align-self:flex-start;background:#2a2a2a;color:#eee;border-bottom-left-radius:6px}
+.bubble.me{align-self:flex-end;background:var(--blue);color:var(--white);border-bottom-right-radius:6px}
+.chat-empty{color:#666;text-align:center;margin:auto;font-size:15px}
+.chat-input-bar{
+  display:flex;gap:12px;padding:16px 22px;
+  background:#1a1a1a;border-top:1px solid #2c2c2c;
+}
+.chat-input{
+  flex:1;background:#262626;border:1px solid #383838;border-radius:24px;
+  padding:13px 20px;color:var(--white);font-size:15px;font-family:'Outfit',sans-serif;outline:none;
+}
+.chat-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,144,217,.25)}
+.chat-send{
+  background:var(--blue);color:var(--white);border:none;border-radius:24px;
+  padding:0 28px;font-size:15px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:.15s;
+}
+.chat-send:hover{background:var(--blue-dark)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;display:none;
+  align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:#1a1a1a;border-radius:20px;
+  padding:32px;max-width:440px;width:90%;
+  position:relative;text-align:center;
+}
+.modal-close{
+  position:absolute;top:16px;right:20px;
+  background:none;border:none;color:var(--white);
+  font-size:24px;cursor:pointer;font-weight:300;
+}
+.modal-avatar{
+  width:120px;height:120px;border-radius:50%;
+  margin:0 auto 16px;overflow:hidden;
+  background:#555;
+}
+.modal-avatar img{width:100%;height:100%;object-fit:cover}
+.modal h3{font-size:26px;font-weight:800;margin-bottom:16px}
+.modal-bio{
+  background:var(--white);color:var(--black);
+  border-radius:16px;padding:16px;text-align:left;
+  font-size:15px;line-height:1.5;margin-bottom:24px;
+}
+.modal-add-btn{
+  background:var(--blue);color:var(--white);
+  border:none;border-radius:30px;padding:16px 60px;
+  font-size:20px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.2s;
+}
+.modal-add-btn:hover{background:var(--blue-dark)}
+.modal-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.modal-msg-btn{
+  background:var(--white);color:var(--blue);border:2px solid var(--blue);
+  border-radius:30px;padding:14px 40px;
+  font-size:20px;font-weight:700;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:.2s;
+}
+.modal-msg-btn:hover{background:var(--blue);color:var(--white)}
+.modal-location{color:#666;font-size:14px;font-weight:600;margin:-4px 0 12px}
+.modal-interests{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 18px}
+.modal-interests .chip{
+  background:rgba(74,144,217,.15);color:#2d6bb5;
+  border:1px solid rgba(74,144,217,.35);border-radius:16px;
+  padding:5px 12px;font-size:13px;font-weight:600;
+}
+.success-circle{
+  width:80px;height:80px;border-radius:50%;
+  background:#22c55e;
+  display:flex;align-items:center;justify-content:center;
+  margin:8px auto 16px;font-size:36px;
+}
+
+/* ── TRANSITIONS ── */
+.fade-in{animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── MAP SVG PLACEHOLDERS ── */
+.map-svg-container{width:100%;height:100%;position:relative}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+  background:#22c55e;color:var(--white);
+  border-radius:30px;padding:14px 32px;
+  font-size:16px;font-weight:700;
+  z-index:9999;display:none;
+  animation:fadeIn .3s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: LANDING (photo) -->
+<div class="page active fade-in" id="landing">
+  <div class="hero-img"></div>
+  <nav>
+    <button class="nav-btn" onclick="showPage('landing')">About us</button>
+    <button class="nav-btn" onclick="showPage('contacts')">Community</button>
+    <button class="nav-btn" onclick="showPage('auth')">FAQ/Help</button>
+  </nav>
+  <div class="hero-content">
+    <h1>GoingOutside</h1>
+    <p class="tagline">Explore, Connect, Experience</p>
+    <button class="btn-primary" onclick="showPage('auth')">Get started →</button>
+  </div>
+  <div class="social-icons">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+  </div>
+</div>
+
+<!-- PAGE 2: LANDING (illustrated) -->
+<div class="page" id="landing2">
+  <div class="logo">GoingOutside</div>
+  <nav style="position:absolute">
+    <button class="nav-btn" style="background:rgba(0,0,0,0.15);color:#111;border:1px solid rgba(0,0,0,0.2)">About us</button>
+    <button class="nav-btn" style="background:rgba(0,0,0,0.15);color:#111;border:1px solid rgba(0,0,0,0.2)">Community</button>
+    <button class="nav-btn" style="background:rgba(0,0,0,0.15);color:#111;border:1px solid rgba(0,0,0,0.2)">FAQ/Help</button>
+  </nav>
+  <svg class="forest" viewBox="0 0 1300 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" style="height:65vh">
+    <!-- ground -->
+    <rect x="0" y="360" width="1300" height="200" fill="#4a6040"/>
+    <!-- dashed trail path -->
+    <path d="M0,420 Q200,380 320,410 Q450,440 550,390 Q650,350 750,370 Q850,390 950,360 Q1050,330 1150,350 L1300,340" fill="none" stroke="#3d2e1a" stroke-width="14" stroke-dasharray="28,18" stroke-linecap="round"/>
+    <!-- loop circle -->
+    <circle cx="390" cy="430" r="70" fill="none" stroke="#3d2e1a" stroke-width="14" stroke-dasharray="28,18"/>
+    <!-- trees left cluster -->
+    <polygon points="40,360 90,220 140,360" fill="#2d5c30"/><rect x="82" y="355" width="16" height="40" fill="#8B6914"/>
+    <polygon points="20,360 60,250 100,360" fill="#3a7040"/><rect x="52" y="355" width="14" height="30" fill="#8B6914"/>
+    <polygon points="120,360 165,235 210,360" fill="#2d5c30"/><rect x="157" y="355" width="16" height="40" fill="#8B6914"/>
+    <polygon points="200,360 250,200 300,360" fill="#3a7040"/><rect x="242" y="350" width="16" height="50" fill="#8B6914"/>
+    <polygon points="280,360 320,230 360,360" fill="#2d5c30"/><rect x="312" y="350" width="16" height="45" fill="#8B6914"/>
+    <!-- middle trees -->
+    <polygon points="440,370 490,230 540,370" fill="#2d5c30"/><rect x="482" y="360" width="16" height="45" fill="#8B6914"/>
+    <polygon points="560,370 610,240 660,370" fill="#3a7040"/><rect x="602" y="360" width="16" height="40" fill="#8B6914"/>
+    <!-- right trees -->
+    <polygon points="750,370 800,220 850,370" fill="#2d5c30"/><rect x="792" y="360" width="16" height="45" fill="#8B6914"/>
+    <polygon points="850,370 900,200 950,370" fill="#3a7040"/><rect x="892" y="355" width="16" height="50" fill="#8B6914"/>
+    <polygon points="950,370 1010,215 1070,370" fill="#2d5c30"/><rect x="1002" y="360" width="16" height="45" fill="#8B6914"/>
+    <polygon points="1080,375 1130,230 1180,375" fill="#3a7040"/><rect x="1122" y="365" width="16" height="40" fill="#8B6914"/>
+    <polygon points="1180,375 1230,240 1280,375" fill="#2d5c30"/><rect x="1222" y="365" width="16" height="40" fill="#8B6914"/>
+    <!-- hiker figure -->
+    <g transform="translate(222,295)">
+      <circle cx="14" cy="0" r="9" fill="#3d2e1a"/>
+      <line x1="14" y1="9" x2="14" y2="35" stroke="#3d2e1a" stroke-width="4"/>
+      <line x1="14" y1="18" x2="2" y2="28" stroke="#3d2e1a" stroke-width="4"/>
+      <line x1="14" y1="18" x2="24" y2="26" stroke="#3d2e1a" stroke-width="4"/>
+      <line x1="14" y1="35" x2="5" y2="52" stroke="#3d2e1a" stroke-width="4"/>
+      <line x1="14" y1="35" x2="22" y2="52" stroke="#3d2e1a" stroke-width="4"/>
+    </g>
+    <!-- arrow -->
+    <path d="M900,280 Q980,240 1020,300" fill="none" stroke="#3d2e1a" stroke-width="6" stroke-linecap="round" marker-end="url(#arr)"/>
+    <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#3d2e1a"/></marker></defs>
+  </svg>
+  <div class="cta-box" onclick="showPage('auth')">Get started →</div>
+  <div class="social-icons" style="position:absolute;bottom:28px;left:40px">
+    <svg style="fill:#111" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    <svg style="fill:#111" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    <svg style="fill:#111" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    <svg style="fill:#111" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+  </div>
+</div>
+
+<!-- PAGE 3: AUTH -->
+<div class="page" id="auth">
+  <div class="bg-img"></div>
+  <div class="auth-wrap">
+    <h2>Create account</h2>
+    <input class="auth-input" type="text" placeholder="Username" id="reg-username">
+    <input class="auth-input" type="email" placeholder="example@gmail.com" id="reg-email">
+    <input class="auth-input" type="password" placeholder="Password123" id="reg-password">
+    <button class="auth-btn" onclick="handleRegister()">Create account</button>
+    <div class="divider"></div>
+    <h2>Sign In</h2>
+    <input class="auth-input" type="text" placeholder="Username / Email" id="login-user">
+    <input class="auth-input" type="password" placeholder="Password123" id="login-pass">
+    <button class="auth-btn" onclick="handleLogin()">Sign In</button>
+  </div>
+  <div class="social-icons" style="position:absolute;bottom:28px;left:40px">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+  </div>
+</div>
+
+<!-- PAGE 4: DASHBOARD -->
+<div class="page" id="dashboard">
+  <div class="sidebar">
+    <h1>Welcome<br><span id="welcome-name">John</span>!</h1>
+    <div>
+      <div class="sidebar-section">Recents</div>
+      <div class="contact-item" onclick="openChatWith('raymond')">
+        <div class="avatar" style="background:#c0934a">RK</div>
+        Raymond Klefstad
+      </div>
+      <div class="contact-item" onclick="openChatWith('hang')">
+        <div class="avatar" style="background:#4a7acc">HD</div>
+        Hang Du
+      </div>
+      <div class="contact-item" onclick="openChatWith('tung')">
+        <div class="avatar" style="background:#7a4acc">TT</div>
+        Triple T
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-section">Recent hikes</div>
+      <div class="hike-item">
+        <div class="hike-img"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=80" alt="trail"/></div>
+        Irvine Country Trail
+        <div class="trail-dot" style="background:#f97316"></div>
+      </div>
+      <div class="hike-item">
+        <div class="hike-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=80" alt="trail"/></div>
+        Irvine Country Trail
+        <div class="trail-dot" style="background:#eab308"></div>
+      </div>
+      <div class="hike-item">
+        <div class="hike-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=80" alt="trail"/></div>
+        Irvine Country Trail
+        <div class="trail-dot" style="background:#ef4444"></div>
+      </div>
+      <div class="hike-item">
+        <div class="hike-img"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=80" alt="trail"/></div>
+        Irvine Country Trail
+        <div class="trail-dot" style="background:#22c55e"></div>
+      </div>
+    </div>
+  </div>
+  <div class="map-area">
+    <!-- Irvine area map (real Google Maps JS API: scrollable, zoomable, with friend pins) -->
+    <div id="map-dashboard" class="gmap"></div>
+    <div class="bottom-btns">
+      <button class="bottom-btn" onclick="showPage('contacts')">Contact</button>
+      <button class="bottom-btn new-hike" onclick="showPage('hike')">+ New Hike</button>
+      <button class="bottom-btn" onclick="showPage('profile')">⚙ My profile</button>
+      <button class="bottom-btn" onclick="logout()" style="background:#555">Sign out</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: HIKE START -->
+<div class="page" id="hike">
+  <div class="hike-stats">
+    <button class="back-btn" onclick="showPage('dashboard')">← Back</button>
+    <div class="stat-label">Time</div>
+    <div class="stat-value" id="hike-time">00:00</div>
+    <div class="stat-label">Pace →</div>
+    <div class="stat-value" id="hike-pace">0 mph</div>
+    <div class="stat-label">Distance</div>
+    <div class="stat-value" id="hike-dist">0 miles</div>
+    <button class="start-btn" onclick="startHike()">Start</button>
+  </div>
+  <div class="hike-map">
+    <div id="map-hike" class="gmap"></div>
+  </div>
+</div>
+
+<!-- PAGE 6: HIKE ACTIVE (stats) -->
+<div class="page" id="hike-active">
+  <div class="stats-panel">
+    <div class="big-stat">
+      <div class="big-label">Time</div>
+      <div class="big-val" id="active-time">00:00</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-label">Calories</div>
+      <div class="big-val" id="active-cal">0 cal</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-label">Pace</div>
+      <div class="big-val" id="active-pace">0 mph</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-label">Elevation</div>
+      <div class="big-val" id="active-elev">0 ft</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-label">Distance</div>
+      <div class="big-val" id="active-dist">0 miles</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-label">Steps</div>
+      <div class="big-val" id="active-steps">0 steps</div>
+    </div>
+    <button class="back-btn" style="margin-top:16px" onclick="stopHike()">← Finish</button>
+  </div>
+  <div class="small-map" style="position:relative;overflow:hidden">
+    <div id="map-active" class="gmap"></div>
+    <div style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.5);border-radius:20px;padding:8px 16px;color:white;font-size:14px;pointer-events:none">← swipe</div>
+  </div>
+</div>
+
+<!-- PAGE 7: CONTACTS / SEARCH -->
+<div class="page" id="contacts">
+  <div class="contacts-sidebar">
+    <button class="back-btn" onclick="showPage('dashboard')">← Back</button>
+    <div class="user-circle" id="contacts-user-circle">J</div>
+    <div class="user-name" id="contacts-user-name">John Smith</div>
+    <div class="new-badge"><div class="new-dot"></div> New</div>
+    <div id="messages-list"></div>
+  </div>
+  <div class="contacts-main">
+    <div class="search-title">Search friend</div>
+    <input class="search-bar" type="text" placeholder="Username / Name" id="friend-search" oninput="filterFriends()">
+    <div id="friends-list">
+      <div class="friend-row" data-name="Abby Sing">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=80" alt="Abby"/></div>
+        <button class="add-btn" onclick="openFriendModal('Abby Sing','AB','Love hiking trails around Orange County!')">Abby Sing +</button>
+      </div>
+      <div class="friend-row" data-name="River Novin">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80" alt="River"/></div>
+        <button class="add-btn" onclick="openFriendModal('River Novin','RN','Trail runner and weekend hiker. Always up for an adventure!')">River Novin +</button>
+        <div class="mutual-badge">Mutual</div>
+      </div>
+      <div class="friend-row" data-name="Trisha Paytas">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80" alt="Trisha"/></div>
+        <button class="add-btn" onclick="openFriendModal('Trisha Paytas','TP','Hello! I love to hike so please don\'t hesitate to connect with me! I can sing while we hike.')">Trisha Paytas +</button>
+        <div class="mutual-badge">Mutual</div>
+      </div>
+      <div class="friend-row" data-name="Henry King">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80" alt="Henry"/></div>
+        <button class="add-btn" onclick="openFriendModal('Henry King','HK','Hiking enthusiast from Irvine. Let\'s hit the trails together!')">Henry King +</button>
+      </div>
+      <div class="friend-row" data-name="Alex Miller">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80" alt="Alex"/></div>
+        <button class="add-btn" onclick="openFriendModal('Alex Miller','AM','Weekend warrior. Crystal Cove is my favorite spot.')">Alex Miller +</button>
+        <div class="mutual-badge">Mutual</div>
+      </div>
+      <div class="friend-row" data-name="Pete Teller">
+        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=80" alt="Pete"/></div>
+        <button class="add-btn" onclick="openFriendModal('Pete Teller','PT','Nature photographer and hiker. Come hike with me!')">Pete Teller +</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: PROFILE -->
+<div class="page" id="profile">
+  <div class="settings-card">
+    <button class="back-btn" onclick="showPage('dashboard')">← Back</button>
+    <h2 class="settings-title">Profile &amp; Settings</h2>
+
+    <!-- Avatar (click to change) -->
+    <div class="avatar-wrap" onclick="document.getElementById('photo-input').click()" title="Click to change photo">
+      <div class="avatar-big" id="avatar-big"><span id="avatar-initials">J</span></div>
+      <div class="avatar-cam">📷</div>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" hidden onchange="onPhotoPick(event)">
+    <button type="button" class="link-btn" id="remove-photo" onclick="clearPhoto()" style="display:none">Remove photo</button>
+
+    <!-- Basics -->
+    <label class="field-label">Name</label>
+    <input class="settings-input" id="pf-name" type="text" placeholder="Your name" maxlength="80">
+
+    <label class="field-label">Email</label>
+    <input class="settings-input" id="pf-email" type="email" disabled title="Email is tied to your account">
+
+    <label class="field-label">Location</label>
+    <input class="settings-input" id="pf-location" type="text" placeholder="City, State" maxlength="120">
+
+    <label class="field-label">Short bio</label>
+    <textarea class="settings-input" id="pf-bio" rows="3" placeholder="Tell other hikers a bit about you…" maxlength="500"></textarea>
+
+    <!-- Hiking interests -->
+    <h3 class="section-title">Hiking interests</h3>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Difficulty</span><span class="slider-val" id="val-difficulty">Moderate</span></div>
+      <input type="range" id="pf-difficulty" min="1" max="5" step="1" oninput="updateSliderLabels()">
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Preferred distance</span><span class="slider-val" id="val-distance">8 mi</span></div>
+      <input type="range" id="pf-distance" min="1" max="50" step="1" oninput="updateSliderLabels()">
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Typical pace</span><span class="slider-val" id="val-pace">2.8 mph</span></div>
+      <input type="range" id="pf-pace" min="0.5" max="6" step="0.1" oninput="updateSliderLabels()">
+    </div>
+
+    <label class="field-label">Environments</label>
+    <div class="tag-box" id="tags-environments"></div>
+    <div class="tag-add">
+      <input class="settings-input" id="add-environments" type="text" placeholder="Add an environment (e.g. Desert)" maxlength="30"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();addTag('environments')}">
+      <button type="button" class="tag-add-btn" onclick="addTag('environments')">+ Add</button>
+    </div>
+
+    <label class="field-label">Views you love</label>
+    <div class="tag-box" id="tags-views"></div>
+    <div class="tag-add">
+      <input class="settings-input" id="add-views" type="text" placeholder="Add a view (e.g. Alpine lakes)" maxlength="30"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();addTag('views')}">
+      <button type="button" class="tag-add-btn" onclick="addTag('views')">+ Add</button>
+    </div>
+
+    <button class="save-btn" id="save-btn" onclick="saveProfile()">Save changes</button>
+  </div>
+</div>
+
+<!-- PAGE 9: CHAT / MESSAGING -->
+<div class="page" id="chat">
+  <div class="chat-header">
+    <button class="back-btn" onclick="showPage('contacts')">← Back</button>
+    <div class="chat-peer">
+      <div class="chat-peer-pic"><img id="chat-peer-pic" src="" alt=""/></div>
+      <div>
+        <div class="chat-peer-name" id="chat-peer-name">Name</div>
+        <div class="chat-peer-status" id="chat-peer-status"></div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-thread" id="chat-thread"></div>
+  <form class="chat-input-bar" onsubmit="sendMessage(event)">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Type a message…" autocomplete="off"/>
+    <button class="chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<!-- FRIEND MODAL -->
+<div class="modal-overlay" id="friend-modal" onclick="closeFriendModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeFriendModalBtn()">×</button>
+    <div class="modal-avatar"><img id="modal-img" src="" alt=""/></div>
+    <h3 id="modal-name">Name</h3>
+    <div class="modal-location" id="modal-location"></div>
+    <div id="modal-content">
+      <div class="modal-bio" id="modal-bio">Bio</div>
+      <div class="modal-interests" id="modal-interests"></div>
+      <div class="modal-btns">
+        <button class="modal-add-btn" onclick="addFriend()">Add</button>
+        <button class="modal-msg-btn" onclick="messageFriend()">Message</button>
+      </div>
+    </div>
+    <div id="modal-success" style="display:none">
+      <div class="success-circle">✓</div>
+      <div style="font-size:22px;font-weight:800">Successfully added!</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✓ Signed in!</div>
+
+<script>
+let hikeInterval=null;
+let hikeSeconds=0;
+let currentFriend='';
+let addedFriends=new Set();
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active')});
+  const p=document.getElementById(id);
+  p.classList.add('active');
+  p.classList.remove('fade-in');
+  void p.offsetWidth;
+  p.classList.add('fade-in');
+  // Maps live in pages that start hidden; build/resize them once visible.
+  ensureMap(id);
+  if(id==='profile') loadProfile();
+}
+
+function handleRegister(){
+  const u=document.getElementById('reg-username').value.trim();
+  const e=document.getElementById('reg-email').value.trim();
+  const pw=document.getElementById('reg-password').value.trim();
+  if(!u||!e||!pw){alert('Please fill all fields');return;}
+  localStorage.setItem('go_user',u);
+  document.getElementById('welcome-name').textContent=u;
+  showToast('Account created!');
+  showPage('dashboard');
+}
+
+function handleLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const pw=document.getElementById('login-pass').value.trim();
+  if(!u||!pw){alert('Please fill all fields');return;}
+  const saved=localStorage.getItem('go_user')||u;
+  document.getElementById('welcome-name').textContent=saved;
+  showPage('dashboard');
+  showToast('Welcome back, '+saved+'!');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+
+function startHike(){
+  showPage('hike-active');
+  hikeSeconds=0;
+  let cal=0,pace=0,elev=0,dist=0,steps=0;
+  if(hikeInterval)clearInterval(hikeInterval);
+  hikeInterval=setInterval(()=>{
+    hikeSeconds++;
+    const m=Math.floor(hikeSeconds/60),s=hikeSeconds%60;
+    const ts=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    document.getElementById('active-time').textContent=ts;
+    pace=+(2.5+Math.random()*0.4).toFixed(1);
+    cal=Math.floor(hikeSeconds*0.08);
+    elev=Math.floor(hikeSeconds*0.6);
+    dist=+(hikeSeconds/1400).toFixed(2);
+    steps=Math.floor(hikeSeconds*1.5);
+    document.getElementById('active-pace').textContent=pace+' mph';
+    document.getElementById('active-cal').textContent=cal+' cal';
+    document.getElementById('active-elev').textContent=elev+' ft';
+    document.getElementById('active-dist').textContent=dist+' miles';
+    document.getElementById('active-steps').textContent=steps+' steps';
+  },1000);
+}
+
+function stopHike(){
+  if(hikeInterval)clearInterval(hikeInterval);
+  hikeInterval=null;
+  showPage('dashboard');
+  showToast('Hike saved!');
+}
+
+function filterFriends(){
+  const q=document.getElementById('friend-search').value.toLowerCase();
+  document.querySelectorAll('#friends-list .friend-row').forEach(row=>{
+    const name=row.dataset.name.toLowerCase();
+    row.style.display=name.includes(q)?'flex':'none';
+  });
+}
+
+function closeFriendModal(e){
+  if(e.target===document.getElementById('friend-modal'))
+    document.getElementById('friend-modal').classList.remove('open');
+}
+function closeFriendModalBtn(){
+  document.getElementById('friend-modal').classList.remove('open');
+}
+
+// restore user name on load
+(function(){
+  const u=localStorage.getItem('go_user');
+  if(u)document.getElementById('welcome-name').textContent=u;
+})();
+</script>
+
+<!-- ── Profile / Settings ── -->
+<script>
+let profile=null;          // source of truth for tags + photo
+let profileLoaded=false;   // avoid clobbering unsaved edits on re-open
+
+const DIFFICULTY=['','Easy','Light','Moderate','Hard','Expert'];
+
+function initials(name){
+  const parts=(name||'').trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return '?';
+  return (parts[0][0]+(parts[1]?parts[1][0]:'')).toUpperCase();
+}
+
+async function loadProfile(force){
+  if(profileLoaded && !force) return;
+  try{
+    const r=await fetch('/api/profile',{credentials:'include'});
+    if(!r.ok) return;
+    profile=await r.json();
+    profileLoaded=true;
+    renderProfile();
+  }catch{/* leave page blank; save still works once edited */}
+}
+
+function renderProfile(){
+  if(!profile) return;
+  document.getElementById('pf-name').value=profile.name||'';
+  document.getElementById('pf-email').value=profile.email||'';
+  document.getElementById('pf-location').value=profile.location||'';
+  document.getElementById('pf-bio').value=profile.bio||'';
+  const i=profile.interests||{};
+  document.getElementById('pf-difficulty').value=i.difficulty??3;
+  document.getElementById('pf-distance').value=i.distance??8;
+  document.getElementById('pf-pace').value=i.pace??2.8;
+  updateSliderLabels();
+  renderAvatar();
+  renderTags('environments');
+  renderTags('views');
+  const el=document.getElementById('welcome-name');
+  if(el && profile.name) el.textContent=profile.name;
+}
+
+function renderAvatar(){
+  const box=document.getElementById('avatar-big');
+  const remove=document.getElementById('remove-photo');
+  if(profile && profile.photo){
+    box.innerHTML='<img src="'+profile.photo+'" alt="profile photo">';
+    remove.style.display='block';
+  }else{
+    box.innerHTML='<span>'+initials(profile && profile.name)+'</span>';
+    remove.style.display='none';
+  }
+}
+
+function updateSliderLabels(){
+  const d=+document.getElementById('pf-difficulty').value;
+  const dist=+document.getElementById('pf-distance').value;
+  const pace=+document.getElementById('pf-pace').value;
+  document.getElementById('val-difficulty').textContent=DIFFICULTY[d]||d;
+  document.getElementById('val-distance').textContent=dist+' mi';
+  document.getElementById('val-pace').textContent=pace.toFixed(1)+' mph';
+}
+
+function renderTags(kind){
+  const list=(profile.interests[kind]||[]);
+  const box=document.getElementById('tags-'+kind);
+  box.innerHTML='';
+  list.forEach(t=>{
+    const chip=document.createElement('span');
+    chip.className='tag';
+    chip.appendChild(document.createTextNode(t));
+    const x=document.createElement('button');
+    x.type='button';x.textContent='×';x.title='Remove';
+    x.onclick=()=>removeTag(kind,t);
+    chip.appendChild(x);
+    box.appendChild(chip);
+  });
+}
+
+function addTag(kind){
+  const input=document.getElementById('add-'+kind);
+  const val=input.value.trim();
+  if(!val) return;
+  if(!profile.interests[kind]) profile.interests[kind]=[];
+  const exists=profile.interests[kind].some(t=>t.toLowerCase()===val.toLowerCase());
+  if(!exists) profile.interests[kind].push(val);
+  input.value='';
+  renderTags(kind);
+}
+
+function removeTag(kind,val){
+  profile.interests[kind]=(profile.interests[kind]||[]).filter(t=>t!==val);
+  renderTags(kind);
+}
+
+function onPhotoPick(e){
+  const file=e.target.files&&e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      // Downscale before uploading to keep the saved file small.
+      const max=400; let{width,height}=img;
+      if(width>height && width>max){height=Math.round(height*max/width);width=max;}
+      else if(height>=width && height>max){width=Math.round(width*max/height);height=max;}
+      const c=document.createElement('canvas');
+      c.width=width;c.height=height;
+      c.getContext('2d').drawImage(img,0,0,width,height);
+      const dataUrl=c.toDataURL('image/jpeg',0.85);
+      uploadPhoto(dataUrl);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value=''; // let the same file be re-picked later
+}
+
+// Send the image to the server, which writes it to public/uploads/ and
+// returns the saved path — so the photo becomes a real file in the repo.
+async function uploadPhoto(dataUrl){
+  try{
+    const r=await fetch('/api/profile/photo',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      credentials:'include',
+      body:JSON.stringify({dataUrl}),
+    });
+    if(!r.ok) throw new Error();
+    const {photo}=await r.json();
+    profile.photo=photo;          // e.g. /uploads/demo_goingoutside_app-1700000000000.jpg
+    renderAvatar();
+    showToast('Photo updated!');
+  }catch{
+    showToast('Could not upload photo.');
+  }
+}
+
+async function clearPhoto(){
+  try{
+    await fetch('/api/profile/photo',{method:'DELETE',credentials:'include'});
+  }catch{/* ignore */}
+  if(profile) profile.photo='';
+  renderAvatar();
+}
+
+async function saveProfile(){
+  if(!profile) profile={interests:{}};
+  const btn=document.getElementById('save-btn');
+  // pull the plain inputs + sliders into the profile object
+  profile.name=document.getElementById('pf-name').value.trim();
+  profile.location=document.getElementById('pf-location').value.trim();
+  profile.bio=document.getElementById('pf-bio').value.trim();
+  profile.interests.difficulty=+document.getElementById('pf-difficulty').value;
+  profile.interests.distance=+document.getElementById('pf-distance').value;
+  profile.interests.pace=+document.getElementById('pf-pace').value;
+
+  btn.disabled=true;btn.textContent='Saving…';
+  try{
+    const r=await fetch('/api/profile',{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      credentials:'include',
+      body:JSON.stringify(profile),
+    });
+    if(!r.ok) throw new Error();
+    profile=await r.json();
+    renderProfile();
+    // keep the dashboard greeting in sync with the chosen name
+    const el=document.getElementById('welcome-name');
+    if(el && profile.name) el.textContent=profile.name;
+    showToast('Profile saved!');
+  }catch{
+    showToast('Could not save — is the server running?');
+  }finally{
+    btn.disabled=false;btn.textContent='Save changes';
+  }
+}
+</script>
+
+<script>
+// Verify session on load; redirect to login if not authenticated
+(async () => {
+  try {
+    const r = await fetch('/api/me', { credentials: 'include' });
+    if (!r.ok) { window.location.href = '/'; return; }
+    const { username } = await r.json();
+    const el = document.getElementById('welcome-name');
+    if (el) el.textContent = username;
+    loadProfile(); // pulls saved name/photo so the dashboard greeting matches
+    loadFriends(); // friend profiles for the map pins, messages, and search
+  } catch {
+    window.location.href = '/';
+  }
+})();
+
+async function logout() {
+  await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+  window.location.href = '/';
+}
+</script>
+
+<!-- ── Google Maps (JS API): real streets, scroll + zoom, with friend pins & trail ── -->
+<script>
+// Streets-focused styling: keep roads, drop POI/business/transit clutter.
+const STREETS_ONLY = [
+  { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+];
+
+const BLUE = '#4A90D9', BLUE_DARK = '#1a5cb0', RED = '#ef4444', HOVER = '#f5a623';
+
+// A round, lettered marker that matches the app's pin style.
+function dot(color, scale) {
+  return {
+    path: google.maps.SymbolPath.CIRCLE,
+    fillColor: color, fillOpacity: 1,
+    strokeColor: '#fff', strokeWeight: 2,
+    scale: scale || 13,
+  };
+}
+
+// Trail route near Turners Falls / Montague, MA (matches the original labels).
+const TRAIL = [
+  { lat: 42.6015, lng: -72.5587 },
+  { lat: 42.5890, lng: -72.5520 },
+  { lat: 42.5720, lng: -72.5470 },
+  { lat: 42.5560, lng: -72.5400 },
+  { lat: 42.5376, lng: -72.5328 },
+];
+
+const MAPS = {
+  dashboard: {
+    el: 'map-dashboard',
+    opts: { center: { lat: 33.6846, lng: -117.8265 }, zoom: 12 },
+    _pins: [],
+    build(map) { renderDashboardPins(); },
+  },
+  hike: {
+    el: 'map-hike',
+    opts: { center: { lat: 42.569, lng: -72.546 }, zoom: 12 },
+    build(map) {
+      new google.maps.Polyline({
+        path: TRAIL, map, geodesic: true,
+        strokeColor: BLUE, strokeOpacity: 0.9, strokeWeight: 5,
+      });
+      // waypoints
+      TRAIL.slice(1, -1).forEach(pt => new google.maps.Marker({
+        position: pt, map, icon: dot('#fff', 6),
+      }));
+      // start (you) + destination
+      new google.maps.Marker({
+        position: TRAIL[0], map, title: 'Start',
+        icon: dot(BLUE_DARK, 15), label: { text: 'J', color: '#fff', fontWeight: '700', fontSize: '11px' },
+      });
+      new google.maps.Marker({
+        position: TRAIL[TRAIL.length - 1], map, title: 'Destination', icon: dot(RED, 12),
+      });
+    },
+  },
+  'hike-active': {
+    el: 'map-active',
+    opts: { center: { lat: 42.5376, lng: -72.5328 }, zoom: 13 },
+    build(map) {
+      new google.maps.Polyline({
+        path: TRAIL, map, geodesic: true,
+        strokeColor: BLUE, strokeOpacity: 0.9, strokeWeight: 4,
+      });
+      new google.maps.Marker({
+        position: TRAIL[TRAIL.length - 1], map, title: 'You', icon: dot(BLUE_DARK, 13),
+      });
+    },
+  },
+};
+
+let dashInfoWindow = null; // single reused popup for the dashboard map
+
+// Build the little profile card shown inside the popup. Returns a live DOM node
+// (so we can attach the View-profile handler without HTML-escaping the bio).
+function buildFriendPopup(f) {
+  const wrap = document.createElement('div');
+  wrap.className = 'map-popup';
+  const img = document.createElement('img');
+  img.className = 'map-popup-pic'; img.src = f.photo; img.alt = f.name;
+  const name = document.createElement('div');
+  name.className = 'map-popup-name'; name.textContent = f.name;
+  const bio = document.createElement('div');
+  bio.className = 'map-popup-bio'; bio.textContent = f.bio || '';
+  const btn = document.createElement('button');
+  btn.className = 'map-popup-btn'; btn.textContent = 'View profile';
+  btn.addEventListener('click', () => viewFriendProfile(f.id));
+  wrap.append(img, name, bio, btn);
+  return wrap;
+}
+
+// "View profile" → close the popup and open that friend's profile (the modal).
+function viewFriendProfile(id) {
+  if (dashInfoWindow) dashInfoWindow.close();
+  openFriendModal(id);
+}
+
+// (Re)draw the dashboard friend pins from the loaded friends data + the user.
+// Safe to call before the map exists or before friends load — it just no-ops.
+function renderDashboardPins() {
+  const cfg = MAPS.dashboard;
+  if (!cfg._map) return;
+  if (!dashInfoWindow) dashInfoWindow = new google.maps.InfoWindow();
+  // close the popup when clicking anywhere else on the map
+  if (!cfg._wired) {
+    cfg._map.addListener('click', () => dashInfoWindow.close());
+    cfg._wired = true;
+  }
+
+  cfg._pins.forEach(m => m.setMap(null));
+  cfg._pins = [];
+
+  (window.friends || []).filter(f => f.coords).forEach(f => {
+    const marker = new google.maps.Marker({
+      position: f.coords, map: cfg._map, title: f.name,
+      icon: dot(BLUE, 13),
+      label: { text: f.initials, color: '#fff', fontWeight: '700', fontSize: '11px' },
+    });
+    // hover → highlight color (and a touch bigger); leave → back to normal
+    marker.addListener('mouseover', () => marker.setIcon(dot(HOVER, 15)));
+    marker.addListener('mouseout', () => marker.setIcon(dot(BLUE, 13)));
+    // click → popup above the pin
+    marker.addListener('click', () => {
+      dashInfoWindow.setContent(buildFriendPopup(f));
+      dashInfoWindow.open({ anchor: marker, map: cfg._map });
+    });
+    cfg._pins.push(marker);
+  });
+
+  // the logged-in user (static — no popup)
+  cfg._pins.push(new google.maps.Marker({
+    position: { lat: 33.6846, lng: -117.8265 }, map: cfg._map, title: 'You',
+    icon: dot(BLUE_DARK, 16),
+    label: { text: initials(profile && profile.name), color: '#fff', fontWeight: '700', fontSize: '11px' },
+  }));
+}
+
+let mapsReady = false;          // Maps script finished loading
+const pending = new Set();      // pages asked to show a map before it was ready
+
+// Build a page's map the first time it's shown; on later visits just resize+recenter
+// (a Google map rendered while its div was display:none comes up gray otherwise).
+function ensureMap(id) {
+  const cfg = MAPS[id];
+  if (!cfg) return;
+  if (!mapsReady) { pending.add(id); return; }
+  if (cfg._map) {
+    google.maps.event.trigger(cfg._map, 'resize');
+    cfg._map.setCenter(cfg.opts.center);
+    return;
+  }
+  const el = document.getElementById(cfg.el);
+  if (!el) return;
+  cfg._map = new google.maps.Map(el, {
+    ...cfg.opts,
+    styles: STREETS_ONLY,
+    gestureHandling: 'greedy',   // scroll to zoom, drag to pan — no Ctrl needed
+    mapTypeControl: false,
+    streetViewControl: false,
+    fullscreenControl: false,
+  });
+  cfg.build(cfg._map);
+}
+
+// Google calls this once the JS API has loaded.
+window.initMaps = function () {
+  mapsReady = true;
+  pending.forEach(ensureMap);
+};
+
+function showMapError(msg) {
+  Object.values(MAPS).forEach(cfg => {
+    const el = document.getElementById(cfg.el);
+    if (el && !el.querySelector('.map-msg')) {
+      const d = document.createElement('div');
+      d.className = 'map-msg';
+      d.textContent = msg;
+      el.appendChild(d);
+    }
+  });
+}
+
+(async function loadGoogleMaps() {
+  let key = '';
+  try {
+    const r = await fetch('/api/config', { credentials: 'include' });
+    ({ mapsApiKey: key } = await r.json());
+  } catch { /* fall through to the no-key message */ }
+
+  if (!key) {
+    showMapError('Map unavailable — add GOOGLE_MAPS_API_KEY to your .env to enable maps.');
+    return;
+  }
+
+  const s = document.createElement('script');
+  s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&callback=initMaps`;
+  s.async = true;
+  s.onerror = () => showMapError('Could not load Google Maps. Check the API key and its restrictions.');
+  document.head.appendChild(s);
+})();
+</script>
+
+<!-- ── Friends: profiles for the map pins, messages, and friend search ── -->
+<script>
+let friends = [];
+
+async function loadFriends(){
+  try{
+    const r=await fetch('/api/friends',{credentials:'include'});
+    if(!r.ok) return;
+    friends=await r.json();
+    window.friends=friends;          // the dashboard map reads this
+    renderFriends();
+    renderMessages();
+    renderDashboardPins();           // refresh pins now that friends are loaded
+  }catch{/* leave the static fallback markup in place */}
+}
+
+const friendById=id=>friends.find(f=>f.id===id);
+
+// Friend search list (right side of the Contacts page)
+function renderFriends(){
+  const list=document.getElementById('friends-list');
+  if(!list) return;
+  list.innerHTML='';
+  friends.forEach(f=>{
+    const row=document.createElement('div');
+    row.className='friend-row';
+    row.dataset.name=f.name;
+    const av=document.createElement('div');
+    av.className='friend-avatar';
+    av.innerHTML='<img src="'+f.photo+'" alt="'+f.name+'">';
+    const btn=document.createElement('button');
+    btn.className='add-btn';
+    btn.textContent=f.name+' +';
+    btn.onclick=()=>openFriendModal(f.id);
+    row.appendChild(av);
+    row.appendChild(btn);
+    if(f.mutual){
+      const m=document.createElement('div');
+      m.className='mutual-badge';m.textContent='Mutual';
+      row.appendChild(m);
+    }
+    list.appendChild(row);
+  });
+}
+
+// Recent messages (left sidebar of the Contacts page)
+function renderMessages(){
+  const box=document.getElementById('messages-list');
+  if(box){
+    box.innerHTML='';
+    friends.filter(f=>f.lastMessage).forEach(f=>{
+      const item=document.createElement('div');
+      item.className='msg-item';
+      item.style.cursor='pointer';
+      item.onclick=()=>openChatWith(f.id);
+      item.innerHTML=
+        '<div class="avatar" style="width:44px;height:44px"><img src="'+f.photo+'" alt="'+f.name+'"></div>'+
+        '<div class="msg-bubble">'+f.lastMessage+'</div>'+
+        '<div class="msg-unread"></div>';
+      box.appendChild(item);
+    });
+  }
+  // keep the sidebar header in sync with the logged-in user
+  const nm=document.getElementById('contacts-user-name');
+  const ci=document.getElementById('contacts-user-circle');
+  if(profile){
+    if(nm) nm.textContent=profile.name||'You';
+    if(ci) ci.textContent=initials(profile.name);
+  }
+}
+
+function openFriendModal(id){
+  const f=friendById(id);
+  if(!f) return;
+  currentFriend=id;
+  document.getElementById('modal-img').src=f.photo;
+  document.getElementById('modal-name').textContent=f.name;
+  document.getElementById('modal-location').textContent=f.location||'';
+  document.getElementById('modal-bio').textContent=f.bio||'';
+
+  // interest chips: difficulty + distance + environments + views
+  const chips=[];
+  const it=f.interests||{};
+  if(it.difficulty) chips.push((DIFFICULTY[it.difficulty]||'')+' trails');
+  if(it.distance) chips.push('~'+it.distance+' mi hikes');
+  (it.environments||[]).forEach(t=>chips.push(t));
+  (it.views||[]).forEach(t=>chips.push(t));
+  const box=document.getElementById('modal-interests');
+  box.innerHTML='';
+  chips.filter(Boolean).forEach(t=>{
+    const s=document.createElement('span');s.className='chip';s.textContent=t;box.appendChild(s);
+  });
+
+  const already=addedFriends.has(id);
+  document.getElementById('modal-content').style.display=already?'none':'block';
+  document.getElementById('modal-success').style.display=already?'block':'none';
+  document.getElementById('friend-modal').classList.add('open');
+}
+
+function addFriend(){
+  addedFriends.add(currentFriend);
+  document.getElementById('modal-content').style.display='none';
+  document.getElementById('modal-success').style.display='block';
+}
+
+// ── Messaging ──────────────────────────────────────────────────────────────
+// Conversations kept per friend id: [{ from:'me'|'them', text }]. Mock/demo —
+// only Raymond replies, and his thread starts with his original message.
+const chats = {};
+let currentChat = null;
+
+// From the friend modal's "Message" button.
+function messageFriend(){
+  closeFriendModalBtn();
+  if(currentFriend) openChatWith(currentFriend);
+}
+
+function openChatWith(id){
+  const f=friendById(id);
+  if(!f) return;
+  currentChat=id;
+  // seed history: any friend's existing first message shows as received
+  if(!chats[id]){
+    chats[id] = f.lastMessage ? [{from:'them',text:f.lastMessage}] : [];
+  }
+  document.getElementById('chat-peer-pic').src=f.photo;
+  document.getElementById('chat-peer-name').textContent=f.name;
+  document.getElementById('chat-peer-status').textContent=f.location||'';
+  renderChat();
+  showPage('chat');
+}
+
+function renderChat(){
+  const thread=document.getElementById('chat-thread');
+  thread.innerHTML='';
+  const msgs=chats[currentChat]||[];
+  if(!msgs.length){
+    const empty=document.createElement('div');
+    empty.className='chat-empty';
+    empty.textContent='No messages yet — say hi!';
+    thread.appendChild(empty);
+  }else{
+    msgs.forEach(m=>{
+      const b=document.createElement('div');
+      b.className='bubble '+(m.from==='me'?'me':'them');
+      b.textContent=m.text;          // textContent → user input can't inject HTML
+      thread.appendChild(b);
+    });
+  }
+  thread.scrollTop=thread.scrollHeight;
+}
+
+function sendMessage(e){
+  e.preventDefault();
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text || !currentChat) return;
+  (chats[currentChat]=chats[currentChat]||[]).push({from:'me',text});
+  input.value='';
+  renderChat();
+  // Only Raymond Klefstad replies — always with "JUST SAY YES!"
+  if(currentChat==='raymond'){
+    const id=currentChat;
+    setTimeout(()=>{
+      (chats[id]=chats[id]||[]).push({from:'them',text:'JUST SAY YES!'});
+      if(currentChat===id) renderChat();
+    },700);
+  }
+}
+</script>
+</body>
+</html>
