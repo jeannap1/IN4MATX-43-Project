@@ -202,6 +202,7 @@ Last updated: 10/6/2026, 11:08 PM (commit 92)
 
 
 2. What was hardest to test, and why?
+* The two hardest components to test were the JSON database and the user profile unit tests. The user profile was difficult since we had to create a mock of multiple things, such as the database, at the same time. If any of the mocks were set up incorrectly, it would cause the whole test to fail with a 401 error. In this case, when creating the user profile test cases, the file path was incorrect, causing all the user profile test cases to fail. This happened because the file path in our mock was incorrect, and instead of using a fake version of the database, the test used the real one. Since the path was wrong, the mock never loaded, so the real authentication middleware ran, saw no login cookie, and blocked every single request. This was difficult to debug since the application worked fine and the tests were broken.
 
 
 3. What test would you add next if you had more time?
