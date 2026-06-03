@@ -171,7 +171,15 @@ npx playwright show-report
 
 Approxiamte run-times:
 
-Last updated: 10/6/2026, 11:08 PM (commit 92)
+Last updated: 10/7/2026, 12:50 PM (commit 95)
+
+| Category | Time | Where it runs |
+| -------- | --------- | ------- |
+| Unit | 1.93s | Local |
+| Integration | 8.89s | Local |
+| End-to-end | 46.4s | Local |
+
+10/6/2026, 11:08 PM (commit 92)
 
 | Category | Time | Where it runs |
 | -------- | --------- | ------- |
