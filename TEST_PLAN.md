@@ -93,6 +93,15 @@ Last updated: 6/2/2026, 10:30 PM (commit 91)
 | Integration | 61 passed | POST /api/auth/register sets an HttpOnly cookie and returns 201; POST /api/auth/login rejects wrong password with 401; GET /api/trails returns 401 without auth cookie; PUT /api/profile clamps difficulty 99→5; Moro Canyon coords match Crystal Cove State Park |
 | End-to-end | 15 passed, 5 failed | Log in with demo account and land on the map; search "Quail Hill" on the Hikes page and see the pin; bio with <script> renders as text, not HTML |
 
+10/6/2026, 10:12 PM (commit 90)
+| Category | Count | 2+ examples |
+| Unit | 68 passed | store.savePhotoFile - Saves a photo to the uploads directory in the local database; every trail has the required fields - ensures that each trail has correct attributes in the database |
+| Integration | 33 passed | Sends GET request to /api/profile, expects default profile attributes; Sends GET request to /api/trails, ensuring at least 30 trails are returned with correct data |
+| End-to-end | 15 passed, 5 failed | Tests that contact page list lists all friends of user
+Tests that adding a friend makes it such that the friend cannot be “added” again (+ button removed on screen) |
+
+
+
 ## 2.4 Where the tests live + how to run them
 
 ```
@@ -169,6 +178,8 @@ Last updated: 10/6/2026, 11:08 PM (commit 92)
 | Unit | 2.67s | Local |
 | Integration | 12.88s | Local |
 | End-to-end | 41.5s | Local |
+
+10/6/2026, 10:12 PM (commit 90)
 
 | Category | Time | Where it runs |
 | -------- | --------- | ------- |
