@@ -190,6 +190,10 @@ nav{
 .hike-item:hover{background:#f0f0f0}
 .hike-img{width:36px;height:36px;border-radius:50%;background:#888;overflow:hidden;flex-shrink:0}
 .hike-img img{width:100%;height:100%;object-fit:cover}
+.hike-item-name{
+  flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 .trail-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-left:auto}
 .map-area{
   flex:1;position:relative;
@@ -287,6 +291,13 @@ nav{
   width:fit-content;margin-bottom:32px;transition:.2s;
 }
 .back-btn:hover{background:var(--blue-dark)}
+.hike-trail-name{
+  color:var(--white);font-size:22px;font-weight:800;
+  line-height:1.2;margin-bottom:6px;
+}
+.hike-trail-meta{
+  color:#9aa0a6;font-size:13px;margin-bottom:24px;
+}
 .stat-label{font-size:26px;font-weight:700;color:var(--white);margin-bottom:6px}
 .stat-value{font-size:48px;font-weight:800;color:var(--blue);margin-bottom:32px;font-family:'Space Mono',monospace}
 .start-btn{
@@ -387,6 +398,97 @@ nav{
   background:var(--blue);color:var(--white);
   border-radius:20px;padding:10px 22px;
   font-size:15px;font-weight:700;
+  transition:.15s;
+}
+.mutual-badge:hover{filter:brightness(1.15)}
+.mutual-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:14px;
+  text-align:left;cursor:pointer;transition:.15s;
+}
+.mutual-row:hover{background:#262626}
+.mutual-row .friend-avatar{width:44px;height:44px}
+.mutual-row-name{color:var(--white);font-size:16px;font-weight:600}
+
+/* ── HIKES PAGE ── */
+#hikes{
+  background:#0a0a0a;
+  align-items:flex-start;justify-content:center;
+  overflow-y:auto;
+  padding:32px 16px 64px;
+}
+.hikes-wrap{
+  width:100%;max-width:880px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.hikes-header{position:relative;padding-top:8px}
+.hikes-title{
+  color:var(--white);font-size:34px;font-weight:800;
+  margin:8px 0 4px;text-align:center;
+}
+.hikes-sub{color:#9aa0a6;font-size:15px;text-align:center}
+.hikes-controls{
+  display:flex;flex-direction:column;gap:12px;
+  background:#161616;border-radius:18px;padding:14px;
+}
+.hikes-controls .search-bar{
+  width:100%;background:#222;color:#fff;border:none;
+  border-radius:14px;padding:14px 16px;font-size:15px;
+  font-family:inherit;
+}
+.hike-filters{display:flex;gap:12px;flex-wrap:wrap}
+.hike-filter-label{
+  color:#9aa0a6;font-size:13px;
+  display:flex;align-items:center;gap:8px;
+}
+.hike-filter-label select{
+  background:#222;color:#fff;border:none;
+  border-radius:10px;padding:8px 12px;
+  font-family:inherit;font-size:14px;cursor:pointer;
+}
+.hikes-list{display:flex;flex-direction:column;gap:12px}
+.hike-card{
+  background:#1a1a1a;border-radius:18px;
+  padding:18px;display:flex;flex-direction:column;gap:10px;
+  cursor:pointer;transition:.15s;border:1px solid transparent;
+}
+.hike-card:hover{background:#202020;border-color:#2c2c2c}
+.hike-card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.hike-card-name{
+  color:var(--white);font-size:18px;font-weight:700;line-height:1.3;
+}
+.hike-card-park{color:#9aa0a6;font-size:13px;margin-top:2px}
+.hike-match{
+  background:var(--blue);color:#fff;
+  border-radius:999px;padding:6px 12px;
+  font-size:12px;font-weight:700;white-space:nowrap;
+}
+.hike-stats-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  color:#cfd1d4;font-size:13px;
+}
+.hike-stat{
+  background:#262626;border-radius:10px;
+  padding:6px 10px;display:flex;align-items:center;gap:6px;
+}
+.hike-stat b{color:#fff;font-weight:700}
+.hike-tags{display:flex;flex-wrap:wrap;gap:6px}
+.hike-tag{
+  background:#0f3f6e;color:#cfe1ff;
+  border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;
+}
+.hike-tag.view{background:#3a2563;color:#e4d3ff}
+.hikes-empty{
+  color:#9aa0a6;text-align:center;padding:32px 16px;
+  background:#161616;border-radius:18px;
+}
+.trail-modal{text-align:left;max-width:520px}
+.trail-modal h3{text-align:center}
+.trail-stats{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin:14px 0 8px;
 }
 
 /* ── PROFILE / SETTINGS ── */
@@ -717,27 +819,8 @@ nav{
       </div>
     </div>
     <div>
-      <div class="sidebar-section">Recent hikes</div>
-      <div class="hike-item">
-        <div class="hike-img"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=80" alt="trail"/></div>
-        Irvine Country Trail
-        <div class="trail-dot" style="background:#f97316"></div>
-      </div>
-      <div class="hike-item">
-        <div class="hike-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=80" alt="trail"/></div>
-        Irvine Country Trail
-        <div class="trail-dot" style="background:#eab308"></div>
-      </div>
-      <div class="hike-item">
-        <div class="hike-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=80" alt="trail"/></div>
-        Irvine Country Trail
-        <div class="trail-dot" style="background:#ef4444"></div>
-      </div>
-      <div class="hike-item">
-        <div class="hike-img"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=80" alt="trail"/></div>
-        Irvine Country Trail
-        <div class="trail-dot" style="background:#22c55e"></div>
-      </div>
+      <div class="sidebar-section">Recommended hikes</div>
+      <div id="sidebar-hikes"></div>
     </div>
   </div>
   <div class="map-area">
@@ -745,7 +828,8 @@ nav{
     <div id="map-dashboard" class="gmap"></div>
     <div class="bottom-btns">
       <button class="bottom-btn" onclick="showPage('contacts')">Contact</button>
-      <button class="bottom-btn new-hike" onclick="showPage('hike')">+ New Hike</button>
+      <button class="bottom-btn" onclick="showPage('hikes')">Find Hikes</button>
+      <button class="bottom-btn new-hike" onclick="showPage('hikes')">+ New Hike</button>
       <button class="bottom-btn" onclick="showPage('profile')">⚙ My profile</button>
       <button class="bottom-btn" onclick="logout()" style="background:#555">Sign out</button>
     </div>
@@ -756,6 +840,8 @@ nav{
 <div class="page" id="hike">
   <div class="hike-stats">
     <button class="back-btn" onclick="showPage('dashboard')">← Back</button>
+    <div class="hike-trail-name" id="hike-trail-name">Pick a trail</div>
+    <div class="hike-trail-meta" id="hike-trail-meta"></div>
     <div class="stat-label">Time</div>
     <div class="stat-value" id="hike-time">00:00</div>
     <div class="stat-label">Pace →</div>
@@ -816,34 +902,55 @@ nav{
   <div class="contacts-main">
     <div class="search-title">Search friend</div>
     <input class="search-bar" type="text" placeholder="Username / Name" id="friend-search" oninput="filterFriends()">
-    <div id="friends-list">
-      <div class="friend-row" data-name="Abby Sing">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=80" alt="Abby"/></div>
-        <button class="add-btn" onclick="openFriendModal('Abby Sing','AB','Love hiking trails around Orange County!')">Abby Sing +</button>
+    <div id="friends-list"></div>
+  </div>
+</div>
+
+<!-- PAGE 7.5: HIKES (search + similarity-ranked list within a radius) -->
+<div class="page" id="hikes">
+  <div class="hikes-wrap">
+    <div class="hikes-header">
+      <button class="back-btn" onclick="showPage('dashboard')">← Back</button>
+      <h2 class="hikes-title">Find Hikes</h2>
+      <div class="hikes-sub" id="hikes-sub">Top matches near you</div>
+    </div>
+    <div class="hikes-controls">
+      <input class="search-bar" type="text" placeholder="Search by trail name, park, or city" id="hike-search" oninput="renderHikes()">
+      <div class="hike-filters">
+        <label class="hike-filter-label">Within
+          <select id="hike-radius" onchange="renderHikes()">
+            <option value="10">10 mi</option>
+            <option value="25" selected>25 mi</option>
+            <option value="50">50 mi</option>
+            <option value="100">100 mi</option>
+            <option value="9999">Any distance</option>
+          </select>
+        </label>
+        <label class="hike-filter-label">Sort by
+          <select id="hike-sort" onchange="renderHikes()">
+            <option value="match" selected>Best match</option>
+            <option value="closest">Closest</option>
+            <option value="easiest">Easiest first</option>
+            <option value="hardest">Hardest first</option>
+          </select>
+        </label>
       </div>
-      <div class="friend-row" data-name="River Novin">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80" alt="River"/></div>
-        <button class="add-btn" onclick="openFriendModal('River Novin','RN','Trail runner and weekend hiker. Always up for an adventure!')">River Novin +</button>
-        <div class="mutual-badge">Mutual</div>
-      </div>
-      <div class="friend-row" data-name="Trisha Paytas">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80" alt="Trisha"/></div>
-        <button class="add-btn" onclick="openFriendModal('Trisha Paytas','TP','Hello! I love to hike so please don\'t hesitate to connect with me! I can sing while we hike.')">Trisha Paytas +</button>
-        <div class="mutual-badge">Mutual</div>
-      </div>
-      <div class="friend-row" data-name="Henry King">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80" alt="Henry"/></div>
-        <button class="add-btn" onclick="openFriendModal('Henry King','HK','Hiking enthusiast from Irvine. Let\'s hit the trails together!')">Henry King +</button>
-      </div>
-      <div class="friend-row" data-name="Alex Miller">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80" alt="Alex"/></div>
-        <button class="add-btn" onclick="openFriendModal('Alex Miller','AM','Weekend warrior. Crystal Cove is my favorite spot.')">Alex Miller +</button>
-        <div class="mutual-badge">Mutual</div>
-      </div>
-      <div class="friend-row" data-name="Pete Teller">
-        <div class="friend-avatar"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=80" alt="Pete"/></div>
-        <button class="add-btn" onclick="openFriendModal('Pete Teller','PT','Nature photographer and hiker. Come hike with me!')">Pete Teller +</button>
-      </div>
+    </div>
+    <div id="hikes-list" class="hikes-list"></div>
+  </div>
+</div>
+
+<!-- TRAIL DETAIL MODAL -->
+<div class="modal-overlay" id="trail-modal" onclick="closeTrailModal(event)">
+  <div class="modal trail-modal">
+    <button class="modal-close" onclick="closeTrailModalBtn()">×</button>
+    <h3 id="trail-modal-name">Trail</h3>
+    <div class="modal-location" id="trail-modal-park"></div>
+    <div class="trail-stats" id="trail-modal-stats"></div>
+    <div class="modal-bio" id="trail-modal-desc"></div>
+    <div class="modal-interests" id="trail-modal-tags"></div>
+    <div class="modal-btns">
+      <button class="modal-add-btn" onclick="startTrailHike()">Start hike</button>
     </div>
   </div>
 </div>
@@ -954,6 +1061,15 @@ nav{
   </div>
 </div>
 
+<!-- MUTUALS MODAL -->
+<div class="modal-overlay" id="mutuals-modal" onclick="closeMutualsModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeMutualsModalBtn()">×</button>
+    <h3 id="mutuals-modal-title">Mutual friends</h3>
+    <div id="mutuals-modal-list"></div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast">✓ Signed in!</div>
 
@@ -962,6 +1078,8 @@ let hikeInterval=null;
 let hikeSeconds=0;
 let currentFriend='';
 let addedFriends=new Set();
+// Friend ids that are auto-added as the user's friends on app start.
+const PRESET_FRIEND_IDS=['hang','raymond','tung'];
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active')});
@@ -973,6 +1091,10 @@ function showPage(id){
   // Maps live in pages that start hidden; build/resize them once visible.
   ensureMap(id);
   if(id==='profile') loadProfile();
+  // The Hikes list ranks against the current profile + chosen filters, so
+  // re-render every time the page is opened (profile may have just changed).
+  if(id==='hikes' && typeof renderHikes==='function') renderHikes();
+  if(id==='hike' && typeof renderHikeHeader==='function') renderHikeHeader();
 }
 
 function handleRegister(){
@@ -1047,6 +1169,33 @@ function closeFriendModal(e){
 }
 function closeFriendModalBtn(){
   document.getElementById('friend-modal').classList.remove('open');
+}
+
+function openMutualsModal(profileId){
+  const target=friendById(profileId);
+  if(!target) return;
+  const mutuals=mutualFriendsFor(profileId);
+  document.getElementById('mutuals-modal-title').textContent=
+    mutuals.length+' mutual friend'+(mutuals.length===1?'':'s')+' with '+target.name;
+  const list=document.getElementById('mutuals-modal-list');
+  list.innerHTML='';
+  mutuals.forEach(m=>{
+    const row=document.createElement('div');
+    row.className='mutual-row';
+    row.onclick=()=>{ closeMutualsModalBtn(); openFriendModal(m.id); };
+    row.innerHTML=
+      '<div class="friend-avatar"><img src="'+m.photo+'" alt="'+m.name+'"></div>'+
+      '<div class="mutual-row-name">'+m.name+'</div>';
+    list.appendChild(row);
+  });
+  document.getElementById('mutuals-modal').classList.add('open');
+}
+function closeMutualsModal(e){
+  if(e.target===document.getElementById('mutuals-modal'))
+    document.getElementById('mutuals-modal').classList.remove('open');
+}
+function closeMutualsModalBtn(){
+  document.getElementById('mutuals-modal').classList.remove('open');
 }
 
 // restore user name on load
@@ -1247,6 +1396,7 @@ async function saveProfile(){
     if (el) el.textContent = username;
     loadProfile(); // pulls saved name/photo so the dashboard greeting matches
     loadFriends(); // friend profiles for the map pins, messages, and search
+    loadTrails();  // real-world hike catalog for the Find Hikes page
   } catch {
     window.location.href = '/';
   }
@@ -1278,14 +1428,67 @@ function dot(color, scale) {
   };
 }
 
-// Trail route near Turners Falls / Montague, MA (matches the original labels).
-const TRAIL = [
-  { lat: 42.6015, lng: -72.5587 },
-  { lat: 42.5890, lng: -72.5520 },
-  { lat: 42.5720, lng: -72.5470 },
-  { lat: 42.5560, lng: -72.5400 },
-  { lat: 42.5376, lng: -72.5328 },
-];
+// Which trail is currently being viewed/hiked. Set by the sidebar, the Hikes
+// list, and the trail detail modal. The two hike maps below read from this.
+let selectedTrailId = null;
+
+function selectedTrail(){
+  if(!selectedTrailId || !window.trails) return null;
+  return window.trails.find(t => t.id === selectedTrailId) || null;
+}
+
+// Cheap deterministic PRNG seeded off the trail id so the synthesized path for
+// a given trail is identical every time you open it (no jitter on revisits).
+function seededRand(seed){
+  let h = 1779033703 ^ seed.length;
+  for(let i=0;i<seed.length;i++){
+    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
+    h = (h<<13) | (h>>>19);
+  }
+  return function(){
+    h = Math.imul(h ^ (h>>>16), 2246822507);
+    h = Math.imul(h ^ (h>>>13), 3266489909);
+    return ((h ^= h>>>16) >>> 0) / 4294967296;
+  };
+}
+
+// Build a plausible hiking route anchored at the trail's real trailhead. The
+// total polyline length is calibrated to `trail.distance` miles, so the route
+// you see on the hike-start map actually matches the listed mileage. Shape is
+// a meandering out-and-back/loop driven by a seeded PRNG, deterministic per
+// trail id.
+function buildTrailPath(trail){
+  const start = trail.coords;
+  const rand = seededRand(trail.id);
+  const miles = trail.distance || 4;
+  // ~69 miles per degree of latitude; longitude scales with cos(lat).
+  const cosLat = Math.cos(start.lat * Math.PI / 180);
+  const milesPerDegLat = 69.0;
+  const milesPerDegLng = 69.0 * cosLat;
+
+  const segments = Math.max(8, Math.round(miles * 2));
+  // Total displacement ~= half the trail length (the rest comes from meander).
+  const reachMiles = miles * 0.45;
+  const heading = rand() * Math.PI * 2;
+
+  const path = [start];
+  for(let i=1;i<=segments;i++){
+    const t = i/segments;
+    // Out-and-back parabola: 0 → 1 → 0 amplitude along the heading.
+    const along = Math.sin(Math.PI * t);
+    // Perpendicular meander to give the path a trail-like wobble.
+    const wobble = (rand() - 0.5) * 0.4 + Math.sin(t * 6 + rand()) * 0.25;
+    const dxMiles = Math.cos(heading) * along * reachMiles + Math.cos(heading + Math.PI/2) * wobble * reachMiles * 0.4;
+    const dyMiles = Math.sin(heading) * along * reachMiles + Math.sin(heading + Math.PI/2) * wobble * reachMiles * 0.4;
+    path.push({
+      lat: start.lat + dyMiles / milesPerDegLat,
+      lng: start.lng + dxMiles / milesPerDegLng,
+    });
+  }
+  // Close the loop so it ends back at the trailhead.
+  path.push(start);
+  return path;
+}
 
 const MAPS = {
   dashboard: {
@@ -1296,40 +1499,64 @@ const MAPS = {
   },
   hike: {
     el: 'map-hike',
-    opts: { center: { lat: 42.569, lng: -72.546 }, zoom: 12 },
-    build(map) {
-      new google.maps.Polyline({
-        path: TRAIL, map, geodesic: true,
-        strokeColor: BLUE, strokeOpacity: 0.9, strokeWeight: 5,
-      });
-      // waypoints
-      TRAIL.slice(1, -1).forEach(pt => new google.maps.Marker({
-        position: pt, map, icon: dot('#fff', 6),
-      }));
-      // start (you) + destination
-      new google.maps.Marker({
-        position: TRAIL[0], map, title: 'Start',
-        icon: dot(BLUE_DARK, 15), label: { text: 'J', color: '#fff', fontWeight: '700', fontSize: '11px' },
-      });
-      new google.maps.Marker({
-        position: TRAIL[TRAIL.length - 1], map, title: 'Destination', icon: dot(RED, 12),
-      });
-    },
+    opts: { center: { lat: 33.6846, lng: -117.8265 }, zoom: 12 },
+    _overlays: [],
+    build(map) { renderHikeRoute(MAPS.hike, { showStartEnd: true }); },
   },
   'hike-active': {
     el: 'map-active',
-    opts: { center: { lat: 42.5376, lng: -72.5328 }, zoom: 13 },
-    build(map) {
-      new google.maps.Polyline({
-        path: TRAIL, map, geodesic: true,
-        strokeColor: BLUE, strokeOpacity: 0.9, strokeWeight: 4,
-      });
-      new google.maps.Marker({
-        position: TRAIL[TRAIL.length - 1], map, title: 'You', icon: dot(BLUE_DARK, 13),
-      });
-    },
+    opts: { center: { lat: 33.6846, lng: -117.8265 }, zoom: 13 },
+    _overlays: [],
+    build(map) { renderHikeRoute(MAPS['hike-active'], { showStartEnd: false, follow: true }); },
   },
 };
+
+// Clear and redraw the hike polyline + markers for the currently selected
+// trail. Called both on first map build and whenever the user picks a new
+// trail before the map is shown.
+function renderHikeRoute(cfg, opts){
+  const map = cfg._map;
+  if(!map) return;
+  (cfg._overlays || []).forEach(o => o.setMap(null));
+  cfg._overlays = [];
+
+  const trail = selectedTrail();
+  if(!trail) return;
+  const path = buildTrailPath(trail);
+
+  const line = new google.maps.Polyline({
+    path, map, geodesic: true,
+    strokeColor: BLUE, strokeOpacity: 0.9, strokeWeight: opts.showStartEnd ? 5 : 4,
+  });
+  cfg._overlays.push(line);
+
+  // Mid-path waypoint dots (only on the planning view).
+  if(opts.showStartEnd){
+    path.slice(1, -1).filter((_, i) => i % 2 === 0).forEach(pt => {
+      cfg._overlays.push(new google.maps.Marker({
+        position: pt, map, icon: dot('#fff', 5),
+      }));
+    });
+    cfg._overlays.push(new google.maps.Marker({
+      position: path[0], map, title: 'Trailhead',
+      icon: dot(BLUE_DARK, 15),
+      label: { text: 'S', color: '#fff', fontWeight: '700', fontSize: '11px' },
+    }));
+    cfg._overlays.push(new google.maps.Marker({
+      position: path[Math.floor(path.length/2)], map, title: 'Turnaround', icon: dot(RED, 11),
+    }));
+  } else {
+    // Active hike: just show "You" at the trailhead.
+    cfg._overlays.push(new google.maps.Marker({
+      position: path[0], map, title: 'You', icon: dot(BLUE_DARK, 13),
+    }));
+  }
+
+  // Frame the whole route in view.
+  const bounds = new google.maps.LatLngBounds();
+  path.forEach(p => bounds.extend(p));
+  map.fitBounds(bounds, 40);
+}
 
 let dashInfoWindow = null; // single reused popup for the dashboard map
 
@@ -1409,6 +1636,10 @@ function ensureMap(id) {
   if (cfg._map) {
     google.maps.event.trigger(cfg._map, 'resize');
     cfg._map.setCenter(cfg.opts.center);
+    // Hike maps depend on the currently selected trail — redraw the route in
+    // case the user picked a different trail since the map was last shown.
+    if (id === 'hike') renderHikeRoute(cfg, { showStartEnd: true });
+    if (id === 'hike-active') renderHikeRoute(cfg, { showStartEnd: false, follow: true });
     return;
   }
   const el = document.getElementById(cfg.el);
@@ -1472,10 +1703,38 @@ async function loadFriends(){
     if(!r.ok) return;
     friends=await r.json();
     window.friends=friends;          // the dashboard map reads this
+    seedInitialFriendships();        // auto-add the preset friends
     renderFriends();
     renderMessages();
     renderDashboardPins();           // refresh pins now that friends are loaded
   }catch{/* leave the static fallback markup in place */}
+}
+
+// Auto-add the three preset friends. No precomputed friendship graph — mutuals
+// are derived live from existing profile data (see areConnected).
+function seedInitialFriendships(){
+  PRESET_FRIEND_IDS.forEach(id=>addedFriends.add(id));
+}
+
+// Two profiles are treated as connected if they share a hometown or at least
+// one preferred hiking environment — i.e. they'd plausibly know each other.
+function areConnected(a,b){
+  if(!a||!b||a.id===b.id) return false;
+  if(a.location&&b.location&&a.location===b.location) return true;
+  const aEnv=(a.interests&&a.interests.environments)||[];
+  const bEnv=(b.interests&&b.interests.environments)||[];
+  return aEnv.some(e=>bEnv.includes(e));
+}
+
+// The user's added friends who are also connected to this profile.
+function mutualFriendsFor(profileId){
+  const target=friendById(profileId);
+  if(!target) return [];
+  return friends.filter(f=>f.id!==profileId&&addedFriends.has(f.id)&&areConnected(target,f));
+}
+
+function mutualFriendCount(profileId){
+  return mutualFriendsFor(profileId).length;
 }
 
 const friendById=id=>friends.find(f=>f.id===id);
@@ -1494,13 +1753,18 @@ function renderFriends(){
     av.innerHTML='<img src="'+f.photo+'" alt="'+f.name+'">';
     const btn=document.createElement('button');
     btn.className='add-btn';
-    btn.textContent=f.name+' +';
+    const alreadyAdded=addedFriends.has(f.id);
+    btn.textContent=alreadyAdded?f.name:f.name+' +';
     btn.onclick=()=>openFriendModal(f.id);
     row.appendChild(av);
     row.appendChild(btn);
-    if(f.mutual){
+    const mutuals=mutualFriendCount(f.id);
+    if(mutuals>0){
       const m=document.createElement('div');
-      m.className='mutual-badge';m.textContent='Mutual';
+      m.className='mutual-badge';
+      m.textContent=mutuals+' mutual friend'+(mutuals===1?'':'s');
+      m.style.cursor='pointer';
+      m.onclick=e=>{ e.stopPropagation(); openMutualsModal(f.id); };
       row.appendChild(m);
     }
     list.appendChild(row);
@@ -1565,6 +1829,7 @@ function addFriend(){
   addedFriends.add(currentFriend);
   document.getElementById('modal-content').style.display='none';
   document.getElementById('modal-success').style.display='block';
+  renderFriends();
 }
 
 // ── Messaging ──────────────────────────────────────────────────────────────
@@ -1630,6 +1895,266 @@ function sendMessage(e){
       if(currentChat===id) renderChat();
     },700);
   }
+}
+</script>
+
+<!-- ── Hikes page: real trails, similarity ranking, radius filter ── -->
+<script>
+let trails=[];
+let currentTrailId=null;
+
+// Approximate centers of the cities our profiles + trails reference, so the
+// "within X miles" filter has a coord to measure from when the user's profile
+// location is a free-text string. Falls back to Irvine center.
+const CITY_COORDS = {
+  'Irvine, CA':            { lat: 33.6846, lng: -117.8265 },
+  'Costa Mesa, CA':        { lat: 33.6411, lng: -117.9187 },
+  'Newport Beach, CA':     { lat: 33.6189, lng: -117.9298 },
+  'Newport Coast, CA':     { lat: 33.6004, lng: -117.8331 },
+  'Laguna Beach, CA':      { lat: 33.5427, lng: -117.7854 },
+  'Aliso Viejo, CA':       { lat: 33.5765, lng: -117.7268 },
+  'Tustin, CA':            { lat: 33.7458, lng: -117.8264 },
+  'Orange, CA':            { lat: 33.7879, lng: -117.8531 },
+  'Trabuco Canyon, CA':    { lat: 33.6675, lng: -117.5897 },
+  'Foothill Ranch, CA':    { lat: 33.6856, lng: -117.6622 },
+  'Silverado, CA':         { lat: 33.7475, lng: -117.6364 },
+  'San Juan Capistrano, CA': { lat: 33.5017, lng: -117.6625 },
+  'Fountain Valley, CA':   { lat: 33.7092, lng: -117.9536 },
+  'Lake Elsinore, CA':     { lat: 33.6681, lng: -117.3273 },
+};
+const DEFAULT_USER_COORDS = CITY_COORDS['Irvine, CA'];
+
+async function loadTrails(){
+  try{
+    const r=await fetch('/api/trails',{credentials:'include'});
+    if(!r.ok) return;
+    trails=await r.json();
+    window.trails=trails;            // hike maps read selectedTrail() off window
+    renderSidebarHikes();             // dashboard sidebar shows real trails
+    if(!selectedTrailId && trails.length) selectedTrailId=trails[0].id;
+    renderHikes();
+  }catch{/* leave the page empty; renderHikes shows a friendly message */}
+}
+
+// Set the active trail and open the hike planning page. Used by the sidebar,
+// the trail modal's "Start hike" button, and the dashboard "+ New Hike" CTA.
+function selectTrail(id){
+  selectedTrailId=id;
+  showPage('hike');
+}
+
+function renderHikeHeader(){
+  const t=selectedTrail();
+  const name=document.getElementById('hike-trail-name');
+  const meta=document.getElementById('hike-trail-meta');
+  if(!name||!meta) return;
+  if(!t){
+    name.textContent='Pick a trail';
+    meta.textContent='Open Find Hikes to choose one.';
+    return;
+  }
+  name.textContent=t.name;
+  meta.textContent=t.park+' · '+t.distance+' mi · '+(DIFFICULTY[t.difficulty]||t.difficulty);
+}
+
+function userCoords(){
+  const loc=(profile&&profile.location)||'';
+  return CITY_COORDS[loc]||DEFAULT_USER_COORDS;
+}
+
+// Great-circle distance in miles between two {lat, lng} points.
+function haversineMiles(a, b){
+  const R=3958.7613; // earth radius in miles
+  const toRad=d=>d*Math.PI/180;
+  const dLat=toRad(b.lat-a.lat);
+  const dLng=toRad(b.lng-a.lng);
+  const s1=Math.sin(dLat/2), s2=Math.sin(dLng/2);
+  const h=s1*s1+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*s2*s2;
+  return 2*R*Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+// Similarity score in [0, 1] between the logged-in user's hiking preferences
+// and a trail. Weighted blend of: difficulty closeness, distance closeness,
+// environment tag overlap (Jaccard), view tag overlap (Jaccard).
+function trailMatchScore(trail){
+  const it=(profile&&profile.interests)||{};
+  const uDiff=it.difficulty??3;
+  const uDist=it.distance??8;
+  const uEnv=new Set(it.environments||[]);
+  const uView=new Set(it.views||[]);
+
+  const diffScore=1-Math.abs(uDiff-trail.difficulty)/4;          // 1..5 scale
+  const distScore=1-Math.min(Math.abs(uDist-trail.distance),20)/20;
+  const envScore=jaccard(uEnv, new Set(trail.environments||[]));
+  const viewScore=jaccard(uView, new Set(trail.views||[]));
+
+  return 0.3*diffScore + 0.2*distScore + 0.3*envScore + 0.2*viewScore;
+}
+
+function jaccard(a, b){
+  if(!a.size&&!b.size) return 0;
+  let inter=0;
+  a.forEach(v=>{ if(b.has(v)) inter++; });
+  const union=a.size+b.size-inter;
+  return union ? inter/union : 0;
+}
+
+function renderHikes(){
+  const list=document.getElementById('hikes-list');
+  if(!list) return;
+  const q=document.getElementById('hike-search').value.trim().toLowerCase();
+  const radius=+document.getElementById('hike-radius').value;
+  const sort=document.getElementById('hike-sort').value;
+  const me=userCoords();
+
+  const enriched=trails.map(t=>({
+    trail: t,
+    miles: haversineMiles(me, t.coords),
+    score: trailMatchScore(t),
+  }));
+
+  let filtered=enriched.filter(({trail, miles})=>{
+    if(miles>radius) return false;
+    if(!q) return true;
+    const hay=(trail.name+' '+trail.park+' '+trail.location).toLowerCase();
+    return hay.includes(q);
+  });
+
+  const cmp={
+    match:    (a,b)=>b.score-a.score,
+    closest:  (a,b)=>a.miles-b.miles,
+    easiest:  (a,b)=>a.trail.difficulty-b.trail.difficulty,
+    hardest:  (a,b)=>b.trail.difficulty-a.trail.difficulty,
+  }[sort];
+  filtered.sort(cmp);
+
+  const sub=document.getElementById('hikes-sub');
+  const where=(profile&&profile.location)||'Irvine, CA';
+  sub.textContent=filtered.length
+    ? filtered.length+' hike'+(filtered.length===1?'':'s')+' within '+(radius>=9999?'any distance':radius+' mi')+' of '+where
+    : 'No trails match those filters';
+
+  list.innerHTML='';
+  if(!filtered.length){
+    const empty=document.createElement('div');
+    empty.className='hikes-empty';
+    empty.textContent='Try widening the radius or clearing the search.';
+    list.appendChild(empty);
+    return;
+  }
+  filtered.forEach(({trail, miles, score})=>{
+    list.appendChild(buildHikeCard(trail, miles, score, sort==='match'));
+  });
+}
+
+function buildHikeCard(t, miles, score, showMatch){
+  const card=document.createElement('div');
+  card.className='hike-card';
+  card.onclick=()=>openTrailModal(t.id);
+
+  const top=document.createElement('div');
+  top.className='hike-card-top';
+  const left=document.createElement('div');
+  left.innerHTML='<div class="hike-card-name"></div><div class="hike-card-park"></div>';
+  left.firstChild.textContent=t.name;
+  left.lastChild.textContent=t.park+' · '+t.location;
+  top.appendChild(left);
+  if(showMatch){
+    const pct=Math.round(score*100);
+    const m=document.createElement('div');
+    m.className='hike-match';
+    m.textContent=pct+'% match';
+    top.appendChild(m);
+  }
+  card.appendChild(top);
+
+  const stats=document.createElement('div');
+  stats.className='hike-stats-row';
+  stats.appendChild(stat(DIFFICULTY[t.difficulty]||t.difficulty));
+  stats.appendChild(stat(t.distance+' mi'));
+  stats.appendChild(stat(t.elevation+' ft gain'));
+  stats.appendChild(stat(miles.toFixed(1)+' mi away'));
+  card.appendChild(stats);
+
+  const tags=document.createElement('div');
+  tags.className='hike-tags';
+  (t.environments||[]).forEach(e=>tags.appendChild(tag(e,'env')));
+  (t.views||[]).forEach(v=>tags.appendChild(tag(v,'view')));
+  card.appendChild(tags);
+
+  return card;
+}
+
+function stat(text){
+  const el=document.createElement('div');
+  el.className='hike-stat';
+  el.innerHTML='<b></b>';
+  el.firstChild.textContent=text;
+  return el;
+}
+function tag(text, kind){
+  const el=document.createElement('span');
+  el.className='hike-tag'+(kind==='view'?' view':'');
+  el.textContent=text;
+  return el;
+}
+
+function openTrailModal(id){
+  const t=trails.find(x=>x.id===id);
+  if(!t) return;
+  currentTrailId=id;
+  document.getElementById('trail-modal-name').textContent=t.name;
+  document.getElementById('trail-modal-park').textContent=t.park+' · '+t.location;
+  const miles=haversineMiles(userCoords(), t.coords);
+  const stats=document.getElementById('trail-modal-stats');
+  stats.innerHTML='';
+  stats.appendChild(stat(DIFFICULTY[t.difficulty]||t.difficulty));
+  stats.appendChild(stat(t.distance+' mi'));
+  stats.appendChild(stat(t.elevation+' ft gain'));
+  stats.appendChild(stat(miles.toFixed(1)+' mi away'));
+  document.getElementById('trail-modal-desc').textContent=t.description||'';
+  const tags=document.getElementById('trail-modal-tags');
+  tags.innerHTML='';
+  (t.environments||[]).forEach(e=>tags.appendChild(tag(e,'env')));
+  (t.views||[]).forEach(v=>tags.appendChild(tag(v,'view')));
+  document.getElementById('trail-modal').classList.add('open');
+}
+function closeTrailModal(e){
+  if(e.target===document.getElementById('trail-modal'))
+    document.getElementById('trail-modal').classList.remove('open');
+}
+function closeTrailModalBtn(){
+  document.getElementById('trail-modal').classList.remove('open');
+}
+function startTrailHike(){
+  closeTrailModalBtn();
+  if(currentTrailId) selectedTrailId=currentTrailId;
+  showPage('hike');
+}
+
+// Real, clickable trails in the dashboard sidebar. Sorted by match score so
+// the top entries are the user's most-relevant hikes.
+function renderSidebarHikes(){
+  const box=document.getElementById('sidebar-hikes');
+  if(!box || !trails.length) return;
+  const ranked=trails
+    .map(t => ({ t, score: trailMatchScore(t) }))
+    .sort((a,b) => b.score - a.score)
+    .slice(0, 6);
+  const palette=['#f97316','#eab308','#ef4444','#22c55e','#3b82f6','#a855f7'];
+  box.innerHTML='';
+  ranked.forEach(({t}, i) => {
+    const row=document.createElement('div');
+    row.className='hike-item';
+    row.onclick=()=>selectTrail(t.id);
+    const initials=t.name.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+    row.innerHTML=
+      '<div class="hike-img" style="background:'+palette[i%palette.length]+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px">'+initials+'</div>'+
+      '<div class="hike-item-name"></div>'+
+      '<div class="trail-dot" style="background:'+palette[i%palette.length]+'"></div>';
+    row.querySelector('.hike-item-name').textContent=t.name;
+    box.appendChild(row);
+  });
 }
 </script>
 </body>

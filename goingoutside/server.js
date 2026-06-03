@@ -7,6 +7,7 @@ const path = require('path');
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');
 const friendsRoutes = require('./routes/friends');
+const trailsRoutes = require('./routes/trails');
 const { requireAuth } = require('./middleware/auth');
 
 const app = express();
@@ -27,6 +28,9 @@ app.use('/api/profile', profileRoutes);
 
 // Friend profiles (map pins + messages)
 app.use('/api/friends', friendsRoutes);
+
+// Trail catalog (Hikes page: search, similarity ranking, radius filter)
+app.use('/api/trails', trailsRoutes);
 
 // Protected: serve the app shell for logged-in users
 app.get('/app', requireAuth, (req, res) => {
