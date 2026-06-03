@@ -159,3 +159,27 @@ npx playwright show-report
 # If npm test ever complains the suites are empty with a "Vitest cannot be imported in a CommonJS module" message, that means globals: true got dropped from vitest.config.js — fix that and re-run.
 
 ```
+
+Approxiamte run-times:
+
+Last updated: 10/6/2026, 11:08 PM (commit 92)
+
+| Category | Time | Where it runs |
+| -------- | --------- | ------- |
+| Unit | 2.67s | Local |
+| Integration | 12.88s | Local |
+| End-to-end | 41.5s | Local |
+
+| Category | Time | Where it runs |
+| -------- | --------- | ------- |
+| Unit | 7.72s | Local |
+| Integration | 17.31s | Local |
+| End-to-end | 56.04s | Local |
+
+## 2.5 Coverage achieved:
+
+| Test type | Tool | Coverage |
+| -------- | --------- | ------- |
+| Unit | e.g. Jest --coverage / pytest --cov | 100% |
+| Integration |  | 100% |
+| Combined (overall) | merged report | 100% |
