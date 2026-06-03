@@ -203,6 +203,16 @@ Last updated: 10/7/2026, 12:50 PM (commit 95)
 | Integration | "run with coverage" button in Pycharm | 100% |
 | Combined (overall) | "run with coverage" button in Pycharm | 100% |
 
+## 2.6 Plan vs implementation
+
+| What the plan called for | What you actually shipped | What blocked you / what you'd add next |
+| ------------------------ | ------------------------- | -------------------------------------- |
+| Testing password hashing functionality in-depth (unit testing)| General testing for security of the application (cookies, etc.) using integration tests | It was difficult to test the password hashing functionality on its own, but we managed to add a test that created a demo password and ensured that it was stored in a hashed format and not as plaintext. Testing general security details of the app through implementation tests are more general and large-scale. Next, we would add testing to ensure that a user can log in with the same account credentials that they created an account with in-depth. |
+| Testing that pages load correctly in general (information retrieved successfully from database) | Testing for many different API routes (GET, PUT, POST for profile & trails routes) | It was difficult to figure out how to use JavaScript to go through the loading of pages like an actual user. It was easier to simply send requests to the backend with different requests and verify that the correct type of information was returned. Next, we would research how to simulate an actual user navigating through the application to test more thoroughly. |
+| General functionality testing for the user to add friends and message others | Testing that certain components of the app were persistent in terms of friends added (ensuring that adding a friend strips the + sign next time the list is loaded, etc.) | It was much easier to test that certain components of the page had changed after the “user” had done certain actions, rather than conceptually seeing if the user has a certain other user as a friend or not. Next, we would add a way to check if the database has valid information storage for relationships between users. |
+
+
+
 ## 3 - Reflection
 
 1. What did your tests catch that you missed before? (Concrete bug, please.)
