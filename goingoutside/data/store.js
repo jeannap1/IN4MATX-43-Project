@@ -5,9 +5,11 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const DB_PATH = path.join(__dirname, 'db.json');
+// Paths default to the in-repo locations but can be overridden via env vars so
+// the integration test suite can point at a throwaway temp directory.
+const DB_PATH = process.env.GO_DB_PATH || path.join(__dirname, 'db.json');
 // Profile images live here as real files and are served at /uploads/<file>.
-const UPLOADS_DIR = path.join(__dirname, '..', 'public', 'uploads');
+const UPLOADS_DIR = process.env.GO_UPLOADS_DIR || path.join(__dirname, '..', 'public', 'uploads');
 
 // Auto-generated demo account. Log in with these on the sign-in screen.
 const DEMO = {

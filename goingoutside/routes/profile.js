@@ -3,29 +3,7 @@ const router = express.Router();
 const store = require('../data/store');
 const { requireAuth } = require('../middleware/auth');
 
-const num = (v, min, max, fallback) => {
-  const n = Number(v);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, n));
-};
-
-const str = (v, max, fallback) =>
-  typeof v === 'string' ? v.trim().slice(0, max) : fallback;
-
-// Clean an array of tags: strings only, trimmed, deduped, capped.
-const tags = (v, fallback) => {
-  if (!Array.isArray(v)) return fallback;
-  const seen = new Set();
-  const out = [];
-  for (const t of v) {
-    if (typeof t !== 'string') continue;
-    const s = t.trim().slice(0, 30);
-    const key = s.toLowerCase();
-    if (s && !seen.has(key)) { seen.add(key); out.push(s); }
-    if (out.length >= 20) break;
-  }
-  return out;
-};
+const { num, str, tags } = require('./_validators');
 
 // GET /api/profile — the logged-in user's profile
 router.get('/', requireAuth, (req, res) => {

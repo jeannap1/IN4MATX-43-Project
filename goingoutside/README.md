@@ -34,16 +34,99 @@ npm run dev
 
 ```
 goingoutside/
-├── server.js             # Entry point
+├── app.js                # Express app definition (mounted routes, middleware)
+├── server.js             # Entry point — just `require('./app').listen(PORT)`
 ├── routes/
-│   └── auth.js           # POST /api/auth/register, /login, /logout
+│   ├── auth.js           # POST /api/auth/register, /login, /logout
+│   ├── profile.js        # GET/PUT /api/profile, photo upload
+│   ├── friends.js        # GET /api/friends (seeded profiles)
+│   ├── trails.js         # GET /api/trails (real-world hike catalog)
+│   └── _validators.js    # num/str/tags input sanitizers
 ├── middleware/
 │   └── auth.js           # requireAuth middleware (JWT cookie check)
+├── data/
+│   ├── store.js          # JSON-file-backed user/profile/friend/trail store
+│   └── db.json           # Auto-managed; do not edit by hand
 ├── public/
 │   ├── index.html        # Landing + auth forms (public)
-│   └── app.html          # Main app (protected, served only when logged in)
+│   ├── app.html          # Main app (protected, served only when logged in)
+│   ├── lib/scoring.js    # Pure helpers shared with the unit test suite
+│   └── uploads/          # User-uploaded profile photos
+├── tests/                # See "Testing" below
 ├── .env.example
+├── .eslintrc.cjs
+├── .prettierrc.json
+├── vitest.config.js
+├── playwright.config.js
 └── package.json
+```
+
+## Testing
+
+The test suite has four layers — each can run independently. See
+`tests/` for the actual specs.
+
+```bash
+npm install              # installs dev tooling (vitest, supertest, playwright, eslint, prettier)
+npm run lint             # ESLint (catches undeclared vars, dead code, etc.)
+npm run format:check     # Prettier formatting check
+npm run test:unit        # Vitest — pure helpers, validators, store
+npm run test:integration # Supertest — every API route against a temp DB
+npm test                 # unit + integration
+npm run test:coverage    # same, with V8 coverage report in ./coverage/
+
+# E2E (browser) — installs Chromium on first run
+npm run test:e2e:install
+npm run test:e2e         # Playwright + axe-core a11y, real server + temp DB
+
+# Load test (requires the k6 binary: brew install k6)
+npm start                # in another terminal
+npm run test:load        # 30-VU ramp against /api/trails + /api/friends
+
+# Security
+npm audit                # known-CVE check on dependencies
+# OWASP ZAP baseline (separate; uses Docker):
+docker run -t owasp/zap2docker-stable zap-baseline.py \
+  -t http://host.docker.internal:3000
+```
+
+### Test isolation
+
+`data/store.js` reads `GO_DB_PATH` and `GO_UPLOADS_DIR` from the environment.
+The integration helper (`tests/helpers/test-env.js`) and the Playwright config
+both point these at a throwaway temp directory, so tests never write to the
+real `data/db.json` or `public/uploads/`.
+
+### What each layer covers
+
+| Layer | Where | What it verifies |
+|---|---|---|
+| Static | `npm run lint`, `npm audit` | Syntax, dead code, known CVEs |
+| Unit | `tests/unit/` | Pure helpers: Haversine, Jaccard, match score, validators, seed integrity, photo path safety |
+| Integration | `tests/integration/` | Every API route + auth middleware against a temp DB |
+| E2E | `tests/e2e/` | Real browser flows (login → search hikes → start hike); a11y via axe-core |
+| Load | `tests/load/` | k6 ramp to 30 VUs; p95 < 250ms |
+
+### CI suggestion
+
+```yaml
+# .github/workflows/ci.yml (sketch)
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:e2e:install
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report/ }
 ```
 
 ## API endpoints
