@@ -94,3 +94,30 @@ describe('store.saveProfile + getProfile (persistence round-trip)', () => {
     expect(raw.profiles[email].bio).toBe('updated bio for testing');
   });
 });
+
+describe('store.removePhotoFile (catch branch)', () => {
+  it('does not throw when the file is already gone', () => {
+    // Write then manually delete the file so removePhotoFile hits the catch branch.
+    const TINY_PNG_DATA_URL =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgAAIAAAUAAeImBZsAAAAASUVORK5CYII=';
+    const p = store.savePhotoFile('catchtest', TINY_PNG_DATA_URL);
+    const fp = path.join(process.env.GO_UPLOADS_DIR, path.basename(p));
+    fs.unlinkSync(fp); // delete manually so the file is already gone
+    expect(() => store.removePhotoFile(p)).not.toThrow();
+  });
+});
+
+describe('store seed no-change branch', () => {
+  it('re-requiring the store with an already-seeded db does not rewrite the file', () => {
+    // After load(), db.json is already seeded. Record the mtime, then require
+    // store again in the same process — seedDemo() should detect no changes and
+    // skip the write, leaving mtime unchanged.
+    const mtimeBefore = fs.statSync(process.env.GO_DB_PATH).mtimeMs;
+    // Bust the require cache so the module re-runs load() + seedDemo().
+    const storePath = require.resolve('../../data/store.js');
+    delete require.cache[storePath];
+    require('../../data/store.js');
+    const mtimeAfter = fs.statSync(process.env.GO_DB_PATH).mtimeMs;
+    expect(mtimeAfter).toBe(mtimeBefore);
+  });
+});

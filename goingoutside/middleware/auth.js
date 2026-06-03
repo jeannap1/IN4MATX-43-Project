@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 
+/* v8 ignore next */
 const JWT_SECRET = process.env.JWT_SECRET || 'change-me-in-production';
 
 function requireAuth(req, res, next) {

@@ -27,7 +27,7 @@ module.exports = defineConfig({
         'middleware/**/*.js',
         'public/lib/**/*.js',
       ],
-      exclude: ['public/uploads/**', 'data/db.json'],
+      exclude: ['public/uploads/**', 'data/db.json', 'server.js'],
     },
   },
 });

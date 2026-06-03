@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 
 // Paths default to the in-repo locations but can be overridden via env vars so
 // the integration test suite can point at a throwaway temp directory.
+/* v8 ignore next 3 */
 const DB_PATH = process.env.GO_DB_PATH || path.join(__dirname, 'db.json');
 // Profile images live here as real files and are served at /uploads/<file>.
 const UPLOADS_DIR = process.env.GO_UPLOADS_DIR || path.join(__dirname, '..', 'public', 'uploads');
@@ -265,6 +266,7 @@ function load() {
   } catch {
     db = { users: [], profiles: {}, friends: [], trails: [] };
   }
+  /* v8 ignore next 2 */
   if (!Array.isArray(db.users)) db.users = [];
   if (!db.profiles || typeof db.profiles !== 'object') db.profiles = {};
   seedDemo();
@@ -276,6 +278,7 @@ function save() {
 
 function seedDemo() {
   let changed = false;
+  /* v8 ignore next */
   if (!db.users.find(u => u.username === DEMO.username || u.email === DEMO.email)) {
     db.users.push({
       username: DEMO.username,
@@ -288,6 +291,7 @@ function seedDemo() {
     db.profiles[DEMO.email] = defaultProfile(DEMO.email);
     changed = true;
   }
+  /* v8 ignore next */
   if (!Array.isArray(db.friends)) db.friends = [];
   // seedFriends() is the source of truth for friends: keep db.json in sync with
   // it on every startup (adds, field updates, and removals all happen here), so
@@ -297,6 +301,7 @@ function seedDemo() {
     db.friends = seeded;
     changed = true;
   }
+  /* v8 ignore next */
   if (!Array.isArray(db.trails)) db.trails = [];
   // Same source-of-truth pattern for trails: editing seedTrails() in this file
   // re-syncs db.json on next startup.

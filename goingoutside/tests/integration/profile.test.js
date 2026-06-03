@@ -122,4 +122,52 @@ describe('DELETE /api/profile/photo', () => {
     expect(del.body.photo).toBe('');
     expect(fs.existsSync(fp)).toBe(false);
   });
+
+  it('succeeds and returns empty string when photo is already empty', async () => {
+    // Make sure photo is cleared first
+    await request(env.app).delete('/api/profile/photo').set('Cookie', cookie);
+    // Delete again when photo is already '' — hits the removePhotoFile('') branch
+    const res = await request(env.app).delete('/api/profile/photo').set('Cookie', cookie);
+    expect(res.status).toBe(200);
+    expect(res.body.photo).toBe('');
+  });
+});
+
+describe('POST /api/profile/photo edge cases', () => {
+  it('returns 400 when no body is sent', async () => {
+    const res = await request(env.app)
+      .post('/api/profile/photo')
+      .set('Cookie', cookie);
+    expect(res.status).toBe(400);
+  });
+});
+
+describe('PUT /api/profile edge cases', () => {
+  it('ignores a non-string photo value and keeps the current photo', async () => {
+    const before = await request(env.app).get('/api/profile').set('Cookie', cookie);
+    const currentPhoto = before.body.photo;
+
+    const res = await request(env.app)
+      .put('/api/profile')
+      .set('Cookie', cookie)
+      .send({ photo: 42 }); // number, not a string
+    expect(res.status).toBe(200);
+    expect(res.body.photo).toBe(currentPhoto);
+  });
+
+  it('accepts a string photo value and stores it', async () => {
+    const res = await request(env.app)
+      .put('/api/profile')
+      .set('Cookie', cookie)
+      .send({ photo: '/uploads/custom.png' });
+    expect(res.status).toBe(200);
+    expect(res.body.photo).toBe('/uploads/custom.png');
+  });
+
+  it('handles a PUT with no body without crashing', async () => {
+    const res = await request(env.app)
+      .put('/api/profile')
+      .set('Cookie', cookie);
+    expect(res.status).toBe(200);
+  });
 });
