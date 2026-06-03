@@ -1,4 +1,6 @@
-# 1.1 Scope:
+# Part 1
+
+## 1.1 Scope:
 Things that we need to test include:
 * User login and signup - If this breaks, the user can’t access the service or app. 
 * Forgotten password - User needs to find a way to reset the password to recover the account
@@ -15,7 +17,7 @@ Things that we need to test include:
 * Offline trail maps - difficult to pre-load every single trail when offline and not connected
 * Usage of external APIs for communicating with other users - difficult to implement communication across different devices, pre-generated responses display usage of the prototype well enough
 
-# 1.2 Quality Goals:
+## 1.2 Quality Goals:
 * No critical bugs with the process of the user signing in and viewing the main map
 * Details are accurately saved into the database (e.g., user’s account settings, username/password)
 * Zero exceptions in the happy & alternative paths for the app
@@ -26,7 +28,7 @@ Things that we need to test include:
 * For the trail recommendations, trails should load in under 3 seconds. When filters are applied, recommendations show up quickly
 * When a user revisits a past hike, the app must remember where the user left off and restore the user's last position
 
-# 1.3 Risks & Priorities
+## 1.3 Risks & Priorities
 | Area | Why it's risky / costly | Priority (H / M / L) |
 | ---- | ----------------------- | -------------------- |
 | Making multiple requests to the database in a short timespan | Possible data corruption, failed requests | M |
@@ -36,12 +38,11 @@ Things that we need to test include:
 | Search functionality - allows users to search for hikes/trails, other users, and events | Broken or slow search could make it difficult for users to find hikes, trails, and other users. Without this, navigating the app may be more difficult. | M |
 | Ensuring that different pages (routes) load relatively quickly | Pages loading slowly makes GoingOutside look unprofessional, and could cause frustration for users | L |
 
-# 1.4 Strategy:
+## 1.4 Strategy:
 
 Unit test: A procedure that tests a small, isolated component of the entire application.
 
 Integration test: A procedure where multiple components of an application are tested together to ensure that they function together. This is more complicated to write than unit tests as they require multiple systems to work together.
-
 
 | Component | Test types we'll apply | Framework | Why this fits |
 | --------- | ---------------------- | --------- | ------------- |
@@ -52,7 +53,7 @@ Integration test: A procedure where multiple components of an application are te
 | Handling session tokens | Integration tests | jsonwebtoken | Similar reasoning to above. Because this library simply handles web tokens, we just have to test our usage of it. No unit tests are needed as its functionality should already be tested and correct; however its integration with the actual code we wrote needs testing.
 | Environment configuration | Unit tests / Integration tests | dotenv | Because we are using a .env file for simple parameters like the port to host the website on and the Google Maps API Key to use, it shouldn’t be too cumbersome to test its functionality individually with our custom variables; therefore unit tests are ideal. Integration tests would also be needed to ensure that Google Maps’ API works after reading the key from the .env file, for example. |
 
-# 1.5 Environment & assumptions
+## 1.5 Environment & assumptions
 Tests assume:
 * Using Chrome browser
 * User has Node installed
@@ -65,7 +66,7 @@ Tests assume:
 * External APIs, such as weather, maps, and location services, may be simulated or mocked when necessary. 
 * User only does normal behaviors, which means the user does not try to override the system or try to implant a virus in the webpage
 
-# 1.6 Team roles
+## 1.6 Team roles
 | Member | Owns which test categories / components |
 | ------ | --------------------------------------- |
 | Jiaqi Jing | Write test assumptions and Test Coverage Review |
@@ -74,3 +75,87 @@ Tests assume:
 | Akilan Paramasivam | Coding unit tests and integration tests |
 | Ronald Wen | Improving and refining tests for optimal test coverage |
 
+# Part 2
+
+## 2.1 Required minimums
+
+| Category | Required? | Minimum |
+| -------- | --------- | ------- |
+| Unit tests | Required | ≥ 50 tests |
+| Integration tests | Required | ≥ 30 tests |
+
+## 2.3 Tests by Category
+
+Last updated: 6/2/2026, 10:30 PM (commit 91)
+| Category | Count | 2+ examples |
+| -------- | ----- | ----------- |
+| Unit | 80 passed | num() clamps out-of-range values to min/max; tags() dedupes case-insensitively and caps at 20; findUser() resolves by username and email; haversineMiles() Irvine→LA is ~35 mi; trailMatchScore() returns 1.0 for exact preference match |
+| Integration | 61 passed | POST /api/auth/register sets an HttpOnly cookie and returns 201; POST /api/auth/login rejects wrong password with 401; GET /api/trails returns 401 without auth cookie; PUT /api/profile clamps difficulty 99→5; Moro Canyon coords match Crystal Cove State Park |
+| End-to-end | 15 passed, 5 failed | Log in with demo account and land on the map; search "Quail Hill" on the Hikes page and see the pin; bio with <script> renders as text, not HTML |
+
+## 2.4 Where the tests live + how to run them
+
+```
+goingoutside/tests/unit
+goingoutside/tests/integration
+goingoutside/tests/e2e
+```
+
+Before running, make sure NodeJS is installed and that npm commands work
+
+General commands for running project (also on README in goingoutside folder):
+
+```
+# 1. Go to website subfolder
+cd goingoutside
+
+# 2. Install node dependencies to run the website
+npm install
+
+# 3. Create your .env file using our key template
+cp .env.example .env
+# Edit .env - set a real JWT_SECRET for account security and add a google api key to make the map work.
+
+# 4. Start the server
+npm start
+# or for auto-reload during development:
+npm run dev
+
+# 5. Open http://localhost:3000
+```
+
+Commands for running test:
+
+```
+# From inside the goingoutside/ directory (where package.json lives):
+cd goingoutside
+
+# Most common — what you'll use day-to-day:
+npm test                  # unit + integration (Vitest + Supertest), ~15s
+npm run test:unit         # just the pure-helpers + seed tests, ~3s
+npm run test:integration  # just the HTTP route tests, ~12s
+npm run test:watch        # re-runs as you edit
+
+# Full browser E2E (first time only, downloads Chromium ~150 MB):
+npm run test:e2e:install  # one-time
+npm run test:e2e          # Playwright spins up a real server on a temp DB
+
+# The rest:
+npm run lint              # ESLint
+npm run format:check      # Prettier check (use npm run format to auto-fix)
+npm run test:coverage     # unit+integration with V8 coverage → ./coverage/index.html
+npm run test:load         # k6 load script (needs `brew install k6`, server running on :3000)
+npm run test:all          # lint + unit + integration + e2e — the "everything green" check
+
+# Run a single file or a single test:
+npx vitest run tests/unit/scoring.test.js
+npx vitest run -t "Haversine"            # only tests matching that name
+npx playwright test tests/e2e/hikes.spec.js
+npx playwright test --debug              # opens the Playwright inspector
+
+# View the Playwright HTML report after an E2E run:
+npx playwright show-report
+
+# If npm test ever complains the suites are empty with a "Vitest cannot be imported in a CommonJS module" message, that means globals: true got dropped from vitest.config.js — fix that and re-run.
+
+```
