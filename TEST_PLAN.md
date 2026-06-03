@@ -180,6 +180,6 @@ Last updated: 10/6/2026, 11:08 PM (commit 92)
 
 | Test type | Tool | Coverage |
 | -------- | --------- | ------- |
-| Unit | e.g. Jest --coverage / pytest --cov | 100% |
-| Integration |  | 100% |
-| Combined (overall) | merged report | 100% |
+| Unit | "run with coverage" button in Pycharm | 100% |
+| Integration | "run with coverage" button in Pycharm | 100% |
+| Combined (overall) | "run with coverage" button in Pycharm | 100% |
