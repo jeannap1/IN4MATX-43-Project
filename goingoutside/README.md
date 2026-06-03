@@ -12,19 +12,22 @@ A Node.js/Express server with JWT-based authentication for the GoingOutside app.
 ## Quick start
 
 ```bash
-# 1. Install dependencies
+# 1. Go to website subfolder
+cd goingoutside
+
+# 2. Install node dependencies to run the website
 npm install
 
-# 2. Create your .env file
+# 3. Create your .env file using our key template
 cp .env.example .env
-# Edit .env and set a real JWT_SECRET
+# Edit .env - set a real JWT_SECRET for account security and add a google api key to make the map work.
 
-# 3. Start the server
+# 4. Start the server
 npm start
 # or for auto-reload during development:
 npm run dev
 
-# 4. Open http://localhost:3000
+# 5. Open http://localhost:3000
 ```
 
 ## Project structure
