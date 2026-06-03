@@ -183,3 +183,19 @@ Last updated: 10/6/2026, 11:08 PM (commit 92)
 | Unit | "run with coverage" button in Pycharm | 100% |
 | Integration | "run with coverage" button in Pycharm | 100% |
 | Combined (overall) | "run with coverage" button in Pycharm | 100% |
+
+## 3 - Reflection
+
+1. What did your tests catch that you missed before? (Concrete bug, please.)
+* When we ran some of the e2e tests, we found an error that said, “__ page has no critical/serious violations”, which means that there was an accessibility violation with one of our pages. Before writing and running the tests, the application worked well; however, the error that we got revealed that we were missing certain elements on the page, such as buttons or proper image descriptions. Because of this error, this means that users who may rely on screen readers may not be able to access these features and use them. With the help of our test cases, we were able to identify this issue, since we would’ve never noticed this just by looking at the application ourselves. 
+
+
+2. What was hardest to test, and why?
+
+
+3. What test would you add next if you had more time?
+* Perhaps adding tests that mainly focus on user action instead of the system itself. For example, we might want to add a test about the user login page to make sure the user inputs a valid email address, also testing that the username and password meet our standard, etc.
+
+4. Where did Claude help — and where did it get things wrong?
+* We used Claude to give us an idea of what to test and examples of test cases we can implement. With that, we were able to use Claude to help write specific test cases and run them successfully. However, we ran into multiple problems with Claude since it did not know our program fully. Claude would give us an example of a test case that did not match up with our program and was also not a feature in our application, making it somewhat difficult to get an idea of what test cases we should tackle. That being said, after some time, we were able to create test cases that fully matched our code with the help of Claude 
+
