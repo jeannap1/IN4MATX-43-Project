@@ -1846,7 +1846,24 @@ function sendMessage(e){
       if(currentChat===id) renderChat();
     },700);
   }
+  // Tung Tung Tung Sahur: pick a random reply each time.
+  if(currentChat==='tung'){
+    const id=currentChat;
+    setTimeout(()=>{
+      const reply=TUNG_REPLIES[Math.floor(Math.random()*TUNG_REPLIES.length)];
+      (chats[id]=chats[id]||[]).push({from:'them',text:reply});
+      if(currentChat===id) renderChat();
+    },700);
+  }
 }
+
+const TUNG_REPLIES=[
+  'Tung tung tung tung tung tung tung tung sahur!',
+  'Tralalero Tralala just texted me, he wants to hike too!',
+  'Brr Brr Patapim Chimpanzini Bananini.',
+  'If you don\'t wake up for sahur, you will never wake up again. Don\'t forget  to set an alarm!',
+  'lirilirilirirlilariliririlarialrliarlailarrilaliririlariala',
+];
 </script>
 
 <!-- ── Hikes page: real trails, similarity ranking, radius filter ── -->

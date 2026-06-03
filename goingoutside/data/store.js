@@ -68,7 +68,7 @@ function seedFriends() {
         environments: ['Forest', 'Foothills'], views: ['Overlooks'] } },
     { id: 'hang', name: 'Hang Du', initials: 'HD', photo: '/uploads/du.png',
       location: 'Irvine, CA',
-      bio: 'I was the one who played the erhu when Oogway floated into the sky. Message me if you want to go hiking in the mountains!',
+      bio: 'My favorite places are mountains, canyons, and deserts. Message me if you want to go hiking!',
       coords: { lat: 33.6810, lng: -117.7950 },
       interests: { difficulty: 4, distance: 12, pace: 3.3,
         environments: ['Mountain', 'Ridgeline'], views: ['Sunrise summits'] } },
