@@ -682,6 +682,11 @@ nav{
   display:flex;align-items:center;justify-content:center;
   margin:8px auto 16px;font-size:36px;
 }
+.added-badge{
+  display:inline-block;background:#22c55e;color:var(--white);
+  border-radius:20px;padding:8px 20px;font-size:15px;font-weight:700;
+  margin-bottom:14px;
+}
 
 /* ── TRANSITIONS ── */
 .fade-in{animation:fadeIn .35s ease}
@@ -1046,17 +1051,19 @@ nav{
     <div class="modal-avatar"><img id="modal-img" src="" alt=""/></div>
     <h3 id="modal-name">Name</h3>
     <div class="modal-location" id="modal-location"></div>
+    <div class="modal-bio" id="modal-bio">Bio</div>
+    <div class="modal-interests" id="modal-interests"></div>
     <div id="modal-content">
-      <div class="modal-bio" id="modal-bio">Bio</div>
-      <div class="modal-interests" id="modal-interests"></div>
       <div class="modal-btns">
         <button class="modal-add-btn" onclick="addFriend()">Add</button>
         <button class="modal-msg-btn" onclick="messageFriend()">Message</button>
       </div>
     </div>
     <div id="modal-success" style="display:none">
-      <div class="success-circle">✓</div>
-      <div style="font-size:22px;font-weight:800">Successfully added!</div>
+      <div class="added-badge">✓ Added</div>
+      <div class="modal-btns">
+        <button class="modal-msg-btn" onclick="messageFriend()">Message</button>
+      </div>
     </div>
   </div>
 </div>
